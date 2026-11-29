@@ -40,6 +40,15 @@ html[data-theme=dark] .app-description .app-lead,html[data-theme=dark] .app-desc
 html[data-theme=dark] .app-description .app-badges span{background:#243a31;border-color:#9acdaf40}
 @media(max-width:580px){.app-description{margin-top:36px}.app-description summary{padding:18px 16px}.app-description .app-copy{padding:4px 16px 14px}}
 @media(forced-colors:active){.app-description details,.app-description .app-badges span{border:1px solid CanvasText}.app-description summary:focus-visible{outline-color:Highlight}}
+
+.app-editions{min-width:0;margin:0;padding:0;border:0}
+.app-editions legend{margin-bottom:10px;font-weight:700}
+.app-editions>input{position:absolute;opacity:0;width:1px;height:1px}
+.app-editions>label{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;margin:0 6px 12px 0;border:1px solid currentColor;border-radius:999px;cursor:pointer;font-weight:700}
+.app-editions>input:checked+label{background:#0ed99f;color:#08234e;border-color:#0ed99f}
+.app-editions>input:focus-visible+label{outline:3px solid currentColor;outline-offset:3px}
+.app-editions>.edition-panel{display:none;margin-top:4px}
+#edition-original:checked~#app-original,#edition-tests:checked~#app-testes{display:grid}
 </style>
 </head>
 <body>
@@ -172,21 +181,41 @@ html[data-theme=dark] .app-description .app-badges span{background:#243a31;borde
 </div>
 </section>
 <section id="download" class="section">
-<div class="wrap download reveal">
-<div>
+<div class="wrap">
+<header class="heading">
 <h2>Baixe o Ver + para Android</h2>
-<p>O APK gratuito é uma versão de teste para Android 9 ou superior. Use a câmera do aparelho para experimentar a leitura local ou configure o serviço de IA para descrições e perguntas sobre imagens.</p>
-<p id="meta" class="meta" aria-live="polite">v1.2.22 · Versão de teste · 80,6 MB</p>
-<p><a href="https://github.com/Vermais/ver-mais-site/releases">Histórico de versões do aplicativo</a></p>
+<p>Escolha a edição que deseja instalar. Ambas requerem Android 9 ou superior.</p>
+</header>
+<fieldset class="app-editions">
+<legend>Versões do aplicativo</legend>
+<input type="radio" id="edition-original" name="app-edition" checked>
+<label for="edition-original">App original</label>
+<input type="radio" id="edition-tests" name="app-edition">
+<label for="edition-tests">App de testes</label>
+<div id="app-original" class="download edition-panel">
+<div>
+<h3>Ver + original</h3>
+<p>Edição pública 1.0.1 para Android.</p>
 </div>
 <div>
-<a id="downloadBtn" class="downloadbtn" data-release-tag="v1.2.22" href="https://github.com/Vermais/ver-mais-site/releases/download/v1.2.22/ver-mais-v1.2.22.apk">↓ <span>
-<small id="downloadLabel">Baixar versão de teste para Android</small>
-<b id="version">Ver+ 1.2.22</b>
-</span>
-</a>
-<small>Arquivo APK • Android 9 ou superior</small>
+<a class="downloadbtn" href="https://github.com/Vermais/ver-mais-site/releases/tag/v1.0.1">↓ <span><small>APK da edição pública</small><b>Ver + 1.0.1</b></span></a>
 </div>
+</div>
+<div id="app-testes" class="download edition-panel">
+<div>
+<h3>Ver + de testes</h3>
+<p>Versão experimental com os recursos em avaliação.</p>
+<p class="meta">v1.2.23 · Versão de teste</p>
+<p><a href="https://github.com/Vermais/ver-mais-site/releases">Histórico de versões</a></p>
+</div>
+<div>
+<a class="downloadbtn" href="https://github.com/Vermais/ver-mais-site/releases/download/v1.2.23/ver-mais-v1.2.23.apk">↓ <span>
+<small>Baixar versão de teste para Android</small>
+<b>Ver + 1.2.23</b>
+</span></a>
+</div>
+</div>
+</fieldset>
 </div>
 </section>
 <section id="equipe" class="section team">
