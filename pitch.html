@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#061814">
-<meta name="description" content="Veja os slides do pitch do Ver + na Batalha de Startups de 2026 e leia a apresentação em texto.">
+<meta name="description" content="Navegue pelos oito slides do pitch do Ver + na Batalha de Startups de 2026.">
 <title>Pitch do Ver + | Ver +</title>
 <link rel="icon" type="image/svg+xml" href="assets/ver-mais-isologo.svg?v=20260920-5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,8 +15,25 @@ try { document.documentElement.dataset.theme = localStorage.getItem('vermais-the
 catch (error) { document.documentElement.dataset.theme = 'light'; }
 </script>
 <link rel="stylesheet" href="style.css?v=20261212-pitch">
-<script src="script.js?v=20261116-social" defer>
+<script src="script.js?v=20261212-slides" defer>
 </script>
+<style>
+.pitch-slides{padding-block:clamp(24px,5vw,56px) clamp(44px,8vw,90px)}
+.pitch-gallery .field-stage{aspect-ratio:1600/901}
+.pitch-gallery .field-stage img{object-fit:contain}
+.pitch-gallery .field-info{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding-block:16px}
+.pitch-gallery .field-info h2{margin:0;font-size:clamp(1.125rem,2.6vw,1.65rem);line-height:1.25}
+.pitch-controls{display:flex;align-items:center;gap:6px}
+.pitch-controls .field-arrow,.pitch-controls .field-counter{position:static;transform:none}
+.pitch-controls .field-arrow{width:44px;height:44px;line-height:1}
+.pitch-controls .field-counter{min-width:58px;text-align:center;padding-inline:6px;white-space:nowrap}
+.pitch-gallery .field-thumb{flex-basis:104px;height:58px}
+.pitch-gallery .field-thumb img{object-fit:contain}
+@media(max-width:540px){
+  .pitch-gallery .field-info{grid-template-columns:1fr;padding-block:12px}
+  .pitch-gallery .field-thumb{flex-basis:90px;height:52px}
+}
+</style>
 </head>
 <body class="editorial-page">
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -65,52 +82,24 @@ catch (error) { document.documentElement.dataset.theme = 'light'; }
 </p>
 </div>
 </header>
-<article class="wrap editorial-copy" aria-labelledby="pitch-text-heading">
-<h2 id="pitch-text-heading">O pitch em texto</h2>
-<div class="editorial-index" role="group" aria-label="Tópicos do pitch">
-<a href="#assistencia-visual">Assistência visual em áudio</a>
-<a href="#pesquisa">O que ouvimos</a>
-<a href="#como-funciona">Como funciona</a>
-<a href="#demonstracao">O Guia na prática</a>
-<a href="#alternativas">Mercado e alternativas</a>
-<a href="#modelo-de-negocio">Modelo de negócio</a>
-<a href="#proximos-passos">Próximos passos</a>
-<a href="#proposito">Nosso propósito</a>
+<section class="wrap pitch-slides" aria-label="Apresentação">
+<div class="field-gallery pitch-gallery" role="region" aria-roledescription="carrossel" aria-label="Slides do pitch" aria-describedby="pitchHelp">
+<div class="field-stage">
+<img id="pitchImage" src="assets/pitch/slide-1.jpg" alt="Assistência visual em áudio: A proposta do Ver + é descrever em áudio gestos, expressões e mudanças no ambiente." width="1600" height="901" decoding="async">
 </div>
-<section aria-labelledby="assistencia-visual">
-<h3 id="assistencia-visual">Assistência visual em áudio</h3>
-<p>O Ver + ajuda pessoas com deficiência visual a acessar pistas como gestos, expressões e mudanças no ambiente por meio de descrições faladas.</p>
+<div class="field-info">
+<h2 id="pitchTitle">Assistência visual em áudio</h2>
+<div class="pitch-controls">
+<button class="field-arrow previous" id="pitchPrev" type="button" aria-label="Slide anterior"><span aria-hidden="true">‹</span></button>
+<span class="field-counter" aria-hidden="true"><span id="pitchCurrent">01</span> / <span id="pitchTotal">08</span></span>
+<button class="field-arrow next" id="pitchNext" type="button" aria-label="Próximo slide"><span aria-hidden="true">›</span></button>
+</div>
+</div>
+<div class="field-thumbs" id="pitchThumbs" role="group" aria-label="Escolher slide"></div>
+<p class="sr-only" id="pitchHelp">Use os botões, as miniaturas, as setas do teclado ou deslize sobre o slide para navegar.</p>
+<p class="sr-only" id="pitchStatus" aria-live="polite" aria-atomic="true"></p>
+</div>
 </section>
-<section aria-labelledby="pesquisa">
-<h3 id="pesquisa">O que ouvimos</h3>
-<p>Na pesquisa exploratória da equipe, as três pessoas entrevistadas apontaram a leitura de textos impressos, a descrição de cenas e a leitura sem internet. Duas preferiram áudio sob demanda e uma demonstrou interesse em um dispositivo vestível.</p>
-</section>
-<section aria-labelledby="como-funciona">
-<h3 id="como-funciona">Como funciona</h3>
-<p>A pessoa faz uma pergunta ao Guia no Android. A ESP32-CAM captura a cena, um serviço de IA online analisa a imagem e o app lê a resposta em voz alta. O app não armazena as imagens capturadas.</p>
-</section>
-<section aria-labelledby="demonstracao">
-<h3 id="demonstracao">O Guia na prática</h3>
-<p>A demonstração usou uma captura real da ESP32-CAM e a resposta original do Guia à pergunta “Para qual objeto a pessoa está apontando?”.</p>
-</section>
-<section aria-labelledby="alternativas">
-<h3 id="alternativas">Mercado e alternativas</h3>
-<p>O pitch comparou o Ver + com OrCam MyEye e Envision Glasses. A proposta foi integrar uma câmera vestível a um assistente de áudio com foco na participação social.</p>
-</section>
-<section aria-labelledby="modelo-de-negocio">
-<h3 id="modelo-de-negocio">Modelo de negócio</h3>
-<p>O cenário apresentado estimou custo de R$ 200 e preço proposto de R$ 399 por kit, com venda pelo site e por parceiros locais. Para um lote de dez kits vendidos, a receita projetada era de R$ 3.990.</p>
-</section>
-<section aria-labelledby="proximos-passos">
-<h3 id="proximos-passos">Próximos passos</h3>
-<p>O piloto prevê comparar celular e broche com consentimento dos participantes. A equipe pretende medir compreensão, tempo e necessidade de ajuda e ampliar os recursos offline.</p>
-</section>
-<section aria-labelledby="proposito">
-<h3 id="proposito">Nosso propósito</h3>
-<p>Ampliar a autonomia e a participação social das pessoas com deficiência visual.</p>
-</section>
-<p class="editorial-links"><a href="tese-social.html">Leia a tese social</a> <a href="metodologia.html">Conheça a metodologia</a></p>
-</article>
 </main>
 <footer>
 <div class="wrap">

@@ -119,6 +119,111 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   var downloadButton = document.getElementById('downloadBtn');
+  var records = [
+    { src: 'assets/g1.webp', date: '12 de agosto de 2026', dateISO: '2026-08-12', title: 'Registro 16', type: 'Desenvolvimento do projeto', description: 'Desenvolvimento do projeto Ver+, com revisão do aplicativo, testes e melhorias.' },
+    { src: 'assets/g2.webp', date: '12 de agosto de 2026', dateISO: '2026-08-12', title: 'Registro 8', type: 'Desenvolvimento do projeto', description: 'Desenvolvimento do projeto Ver+, organização dos materiais e evolução das funcionalidades.' },
+    { src: 'assets/g3.webp', date: '12 de agosto de 2026', dateISO: '2026-08-12', title: 'Registro 6', type: 'Desenvolvimento do projeto', description: 'Desenvolvimento do projeto Ver+, com programação, ajustes e validação da experiência.' },
+    { src: 'assets/g4.webp', date: '6 de agosto de 2026', dateISO: '2026-08-06', title: 'Registro 2', type: 'Etapas finais', description: 'Alinhamento das etapas finais, revisão do modelo e organização da documentação do projeto.' }
+  ];
+  var pitchSlides = [["Assistência visual em áudio","A proposta do Ver + é descrever em áudio gestos, expressões e mudanças no ambiente."],["O que ouvimos","Pesquisa com três pessoas. Todas destacaram leitura de textos impressos, descrição de cenas e leitura sem internet. Duas preferiram áudio sob demanda."],["Como funciona","A pessoa pergunta, a ESP32-CAM captura, o Guia analisa a imagem com IA online e o aplicativo responde em áudio."],["O Guia na prática","A demonstração usa uma captura real da ESP32-CAM para perguntar ao Guia qual objeto uma pessoa está apontando."],["Mercado e alternativas","Comparação entre OrCam, Envision e Ver +. O pitch propõe um kit Ver + de R$ 399."],["Um negócio acessível e sustentável","Cenário ilustrativo de R$ 200 de custo e R$ 399 de preço proposto por kit, antes dos demais custos."],["Próximos passos","Comparar celular e broche em um piloto, avaliar compreensão, tempo e ajuda necessária, e ampliar os recursos offline."],["Nosso propósito","Ampliar a autonomia, a inclusão e a participação social das pessoas com deficiência visual."]].map(function (slide, index) {
+    var number = index + 1;
+    return {
+      src: 'assets/pitch/slide-' + number + '.jpg',
+      thumbnail: 'assets/pitch/miniatura-' + number + '.jpg',
+      title: slide[0],
+      description: slide[1]
+    };
+  });
+
+  function setupGallery(prefix, records, itemLabel) {
+    function element(suffix) { return document.getElementById(prefix + suffix); }
+    var stage = element('Image').closest('.field-stage');
+    var gallery = stage.closest('.field-gallery');
+    var image = element('Image');
+    var thumbnails = element('Thumbs');
+    var current = element('Current');
+    var title = element('Title');
+    var type = element('Type');
+    var description = element('Description');
+    var date = element('Date');
+    var status = element('Status');
+    var index = 0;
+    var startTouch;
+    function padded(number) { return String(number).padStart(2, '0'); }
+
+    function show(next, announce, focusThumbnail) {
+      index = (next + records.length) % records.length;
+      var record = records[index];
+      var dateLabel = record.date ? ' Data: ' + record.date + '.' : '';
+      if (image.getAttribute('src') !== record.src) image.src = record.src;
+      image.alt = record.title + ': ' + record.description + dateLabel;
+      current.textContent = padded(index + 1);
+      title.textContent = record.title;
+      if (type) type.textContent = record.type;
+      if (description) description.textContent = record.description;
+      if (date) {
+        date.textContent = record.date;
+        date.dateTime = record.dateISO;
+      }
+      Array.from(thumbnails.children).forEach(function (button, position) {
+        var selected = position === index;
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
+      });
+      if (announce) {
+        var active = thumbnails.children[index];
+        var offset = active.getBoundingClientRect().left - thumbnails.getBoundingClientRect().left;
+        thumbnails.scrollTo({
+          left: thumbnails.scrollLeft + offset - (thumbnails.clientWidth - active.offsetWidth) / 2,
+          behavior: reduceMotion ? 'auto' : 'smooth'
+        });
+        if (focusThumbnail) active.focus({ preventScroll: true });
+        status.textContent = itemLabel + ' ' + (index + 1) + ' de ' + records.length + '. ' + record.title + '.' + dateLabel +
+          (record.date ? ' ' + record.description : '');
+      }
+    }
+
+    records.forEach(function (record, position) {
+      var button = document.createElement('button');
+      button.className = 'field-thumb';
+      button.type = 'button';
+      button.setAttribute('aria-label', record.date ? 'Mostrar ' + record.title + ', ' + record.date :
+        'Mostrar ' + itemLabel + ' ' + (position + 1) + ': ' + record.title);
+      var thumbnail = document.createElement('img');
+      thumbnail.src = record.thumbnail || record.src;
+      thumbnail.alt = '';
+      thumbnail.loading = 'lazy';
+      thumbnail.decoding = 'async';
+      button.appendChild(thumbnail);
+      button.addEventListener('click', function () { show(position, true); });
+      thumbnails.appendChild(button);
+    });
+    element('Total').textContent = padded(records.length);
+    element('Prev').addEventListener('click', function () { show(index - 1, true); });
+    element('Next').addEventListener('click', function () { show(index + 1, true); });
+    gallery.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      show(index + (event.key === 'ArrowRight' ? 1 : -1), true, true);
+    });
+    stage.addEventListener('touchstart', function (event) {
+      startTouch = event.changedTouches[0];
+    }, { passive: true });
+    stage.addEventListener('touchend', function (event) {
+      if (!startTouch) return;
+      var endTouch = event.changedTouches[0];
+      var dx = endTouch.clientX - startTouch.clientX;
+      var dy = endTouch.clientY - startTouch.clientY;
+      startTouch = null;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25) show(index + (dx < 0 ? 1 : -1), true);
+    }, { passive: true });
+    stage.addEventListener('touchcancel', function () { startTouch = null; }, { passive: true });
+    show(0);
+  }
+
+  if (document.getElementById('fieldImage')) setupGallery('field', records, 'Registro');
+  if (document.getElementById('pitchImage')) setupGallery('pitch', pitchSlides, 'Slide');
+
   if (!downloadButton) return;
   var downloadLabel = document.getElementById('downloadLabel');
   var version = document.getElementById('version');
@@ -179,81 +284,4 @@
     addEventListener('load', loadLatestRelease, { once: true });
   }
 
-  var records = [
-    { src: 'assets/g1.webp', date: '12 de agosto de 2026', dateISO: '2026-08-12', title: 'Registro 16', type: 'Desenvolvimento do projeto', description: 'Desenvolvimento do projeto Ver+, com revisão do aplicativo, testes e melhorias.' },
-    { src: 'assets/g2.webp', date: '12 de agosto de 2026', dateISO: '2026-08-12', title: 'Registro 8', type: 'Desenvolvimento do projeto', description: 'Desenvolvimento do projeto Ver+, organização dos materiais e evolução das funcionalidades.' },
-    { src: 'assets/g3.webp', date: '12 de agosto de 2026', dateISO: '2026-08-12', title: 'Registro 6', type: 'Desenvolvimento do projeto', description: 'Desenvolvimento do projeto Ver+, com programação, ajustes e validação da experiência.' },
-    { src: 'assets/g4.webp', date: '6 de agosto de 2026', dateISO: '2026-08-06', title: 'Registro 2', type: 'Etapas finais', description: 'Alinhamento das etapas finais, revisão do modelo e organização da documentação do projeto.' }
-  ];
-  var recordIndex = 0;
-  var fieldGallery = document.querySelector('.field-gallery');
-  var fieldStage = document.querySelector('.field-stage');
-  var fieldImage = document.getElementById('fieldImage');
-  var fieldThumbs = document.getElementById('fieldThumbs');
-  var fieldStatus = document.getElementById('fieldStatus');
-  var prevButton = document.getElementById('fieldPrev');
-  var nextButton = document.getElementById('fieldNext');
-
-  function showRecord(index, options) {
-    options = options || {};
-    recordIndex = (index + records.length) % records.length;
-    var record = records[recordIndex];
-    fieldImage.src = record.src;
-    fieldImage.alt = record.title + ': ' + record.description + ' Data: ' + record.date + '.';
-    document.getElementById('fieldCurrent').textContent = String(recordIndex + 1).padStart(2, '0');
-    document.getElementById('fieldTitle').textContent = record.title;
-    document.getElementById('fieldType').textContent = record.type;
-    document.getElementById('fieldDescription').textContent = record.description;
-    var date = document.getElementById('fieldDate');
-    date.textContent = record.date;
-    date.dateTime = record.dateISO;
-    fieldThumbs.querySelectorAll('button').forEach(function (button, i) {
-      var active = i === recordIndex;
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', String(active));
-    });
-    var activeThumb = fieldThumbs.children[recordIndex];
-    if (activeThumb) {
-      activeThumb.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
-      if (options.focusThumb) activeThumb.focus();
-    }
-    if (options.announce) fieldStatus.textContent = record.title + ', item ' + (recordIndex + 1) + ' de ' + records.length + '. ' + record.date + '. ' + record.description;
-  }
-
-  records.forEach(function (record, index) {
-    var button = document.createElement('button');
-    button.className = 'field-thumb';
-    button.type = 'button';
-    button.setAttribute('aria-label', 'Mostrar ' + record.title + ', ' + record.date);
-    button.setAttribute('aria-pressed', 'false');
-    var image = document.createElement('img');
-    image.src = record.src;
-    image.alt = '';
-    image.loading = 'lazy';
-    image.decoding = 'async';
-    button.appendChild(image);
-    button.addEventListener('click', function () { showRecord(index, { announce: true }); });
-    fieldThumbs.appendChild(button);
-  });
-  document.getElementById('fieldTotal').textContent = String(records.length).padStart(2, '0');
-  prevButton.addEventListener('click', function () { showRecord(recordIndex - 1, { announce: true }); });
-  nextButton.addEventListener('click', function () { showRecord(recordIndex + 1, { announce: true }); });
-  fieldGallery.addEventListener('keydown', function (event) {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-    event.preventDefault();
-    showRecord(recordIndex + (event.key === 'ArrowRight' ? 1 : -1), { announce: true, focusThumb: true });
-  });
-  var touchStartX = 0;
-  var touchStartY = 0;
-  fieldStage.addEventListener('touchstart', function (event) {
-    touchStartX = event.changedTouches[0].clientX;
-    touchStartY = event.changedTouches[0].clientY;
-  }, { passive: true });
-  fieldStage.addEventListener('touchend', function (event) {
-    var dx = event.changedTouches[0].clientX - touchStartX;
-    var dy = event.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25) showRecord(recordIndex + (dx < 0 ? 1 : -1), { announce: true });
-  }, { passive: true });
-
-  showRecord(0);
 })();
