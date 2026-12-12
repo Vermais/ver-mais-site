@@ -231,7 +231,7 @@ html[data-theme=dark] .theme-toggle .moon{display:grid;opacity:1;transform:rotat
     background:linear-gradient(145deg,#0a211bfa,#071612fd 72%);border:1px solid #b9dec927;border-radius:28px;
     box-shadow:0 32px 75px #0009,inset 0 1px 0 #ffffff12;
     clip-path:inset(0 0 100% 0 round 28px);transform:translateY(-12px) scale(.97);
-    overflow:hidden;transition:opacity .3s ease,transform .55s cubic-bezier(.22,1,.36,1),clip-path .55s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s;
+    max-height:calc(100dvh - 100px);overflow:auto;transition:opacity .3s ease,transform .55s cubic-bezier(.22,1,.36,1),clip-path .55s cubic-bezier(.22,1,.36,1),visibility 0s linear .55s;
   }
   nav ul.open{display:grid;clip-path:inset(0 round 28px);transform:none;transition-delay:0s}
   nav ul::before{
@@ -244,7 +244,7 @@ html[data-theme=dark] .theme-toggle .moon{display:grid;opacity:1;transform:rotat
     background:radial-gradient(circle,#9acdaf24 0,transparent 68%);pointer-events:none;
   }
   nav ul li{z-index:1;min-width:0}
-  nav ul li:nth-child(5),nav ul li:nth-child(6){grid-column:1/-1}
+  #menu li:nth-last-child(-n+2){grid-column:1/-1}
   nav ul a{
     position:relative;min-height:66px;padding:13px 42px 13px 14px;border:1px solid #ffffff12;border-radius:17px;
     background:linear-gradient(145deg,#ffffff0d,#ffffff05);color:#e8f4ed;
@@ -259,9 +259,11 @@ html[data-theme=dark] .theme-toggle .moon{display:grid;opacity:1;transform:rotat
   }
   nav ul li:nth-child(1) a::before{content:"✦"}
   nav ul li:nth-child(2) a::before{content:"◉"}
-  nav ul li:nth-child(3) a::before{content:"◎"}
-  nav ul li:nth-child(4) a::before{content:"◌"}
-  nav ul li:nth-child(5) a::before{content:"▦"}
+  #menu a[href="pitch.html"]::before{content:"▶"}
+  #menu a[href$="#funciona"]::before{content:"◎"}
+  #menu a[href$="#conquistas"]::before{content:"★"}
+  #menu a[href$="#equipe"]::before{content:"◌"}
+  #menu a[href$="#galeria"]::before{content:"▦"}
   nav ul li:not(:last-child) a::after{content:"›";position:absolute;right:16px;color:#9acdaf80;font-size:1.4rem;font-weight:400}
   nav ul a:hover,nav ul a:focus-visible{
     background:linear-gradient(145deg,#9acdaf1d,#ffffff09);border-color:#9acdaf46;color:#fff;
@@ -286,7 +288,7 @@ html[data-theme=dark] .theme-toggle .moon{display:grid;opacity:1;transform:rotat
 }
 @media(max-width:430px){
   nav ul{grid-template-columns:1fr;max-height:calc(100vh - 88px);overflow-y:auto}
-  nav ul li:nth-child(5),nav ul li:nth-child(6){grid-column:auto}
+  #menu li:nth-last-child(-n+2){grid-column:auto}
 }
 
 /* Acabamento geral, microinterações e movimento editorial. */
@@ -294,6 +296,7 @@ html[data-theme=dark] .theme-toggle .moon{display:grid;opacity:1;transform:rotat
 h1,h2{text-wrap:balance}p{text-wrap:pretty}
 :where(a,button):focus-visible{outline:3px solid var(--green);outline-offset:4px}
 @media(min-width:901px){
+  #menu{gap:clamp(12px,2vw,28px);padding-inline-start:20px}
   #menu a:not(.pill){position:relative;transition:color .25s ease,transform .25s ease}
   #menu a:not(.pill)::after{content:"";position:absolute;left:0;right:100%;bottom:-9px;height:2px;border-radius:2px;background:var(--green);transition:right .35s cubic-bezier(.22,1,.36,1)}
   #menu a.active:not(.pill),#menu a:not(.pill):hover{color:#fff;transform:translateY(-1px)}
