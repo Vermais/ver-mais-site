@@ -130,6 +130,7 @@
     return {
       src: 'assets/pitch/slide-' + number + '.jpg',
       thumbnail: 'assets/pitch/miniatura-' + number + '.jpg',
+      hasVideo: number === 4,
       title: slide[0],
       description: slide[1]
     };
@@ -147,6 +148,7 @@
     var description = element('Description');
     var date = element('Date');
     var status = element('Status');
+    var watchLink = element('Watch');
     var index = 0;
     var startTouch;
     function padded(number) { return String(number).padStart(2, '0'); }
@@ -159,6 +161,7 @@
       image.alt = record.title + ': ' + record.description + dateLabel;
       current.textContent = padded(index + 1);
       title.textContent = record.title;
+      if (watchLink) watchLink.hidden = !record.hasVideo;
       if (type) type.textContent = record.type;
       if (description) description.textContent = record.description;
       if (date) {

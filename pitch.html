@@ -15,7 +15,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem('vermais-the
 catch (error) { document.documentElement.dataset.theme = 'light'; }
 </script>
 <link rel="stylesheet" href="style.css?v=20261212-pitch">
-<script src="script.js?v=20261212-slides" defer>
+<script src="script.js?v=20261213-pitch-video" defer>
 </script>
 <style>
 .pitch-slides{padding-block:clamp(24px,5vw,56px) clamp(44px,8vw,90px)}
@@ -24,6 +24,8 @@ catch (error) { document.documentElement.dataset.theme = 'light'; }
 .pitch-gallery .field-info{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding-block:16px}
 .pitch-gallery .field-info h2{margin:0;font-size:clamp(1.125rem,2.6vw,1.65rem);line-height:1.25}
 .pitch-controls{display:flex;align-items:center;gap:6px}
+.pitch-watch{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;margin-top:8px;border:1px solid #ffffff55;border-radius:99px;color:#fff;font-weight:700;text-underline-offset:.2em}
+.pitch-watch[hidden]{display:none}
 .pitch-controls .field-arrow,.pitch-controls .field-counter{position:static;transform:none}
 .pitch-controls .field-arrow{width:44px;height:44px;line-height:1}
 .pitch-controls .field-counter{min-width:58px;text-align:center;padding-inline:6px;white-space:nowrap}
@@ -88,7 +90,10 @@ catch (error) { document.documentElement.dataset.theme = 'light'; }
 <img id="pitchImage" src="assets/pitch/slide-1.jpg" alt="Assistência visual em áudio: A proposta do Ver + é descrever em áudio gestos, expressões e mudanças no ambiente." width="1600" height="901" decoding="async">
 </div>
 <div class="field-info">
+<div>
 <h2 id="pitchTitle">Assistência visual em áudio</h2>
+<a class="pitch-watch" id="pitchWatch" href="https://canva.link/scymerhf7x1cju4" hidden>Assistir à demonstração no Canva</a>
+</div>
 <div class="pitch-controls">
 <button class="field-arrow previous" id="pitchPrev" type="button" aria-label="Slide anterior"><span aria-hidden="true">‹</span></button>
 <span class="field-counter" aria-hidden="true"><span id="pitchCurrent">01</span> / <span id="pitchTotal">08</span></span>
