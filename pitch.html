@@ -15,7 +15,7 @@ try { document.documentElement.dataset.theme = localStorage.getItem('vermais-the
 catch (error) { document.documentElement.dataset.theme = 'light'; }
 </script>
 <link rel="stylesheet" href="style.css?v=20261212-pitch">
-<script src="script.js?v=20261213-pitch-video" defer>
+<script src="script.js?v=20261213-player" defer>
 </script>
 <style>
 .pitch-slides{padding-block:clamp(24px,5vw,56px) clamp(44px,8vw,90px)}
@@ -25,7 +25,11 @@ catch (error) { document.documentElement.dataset.theme = 'light'; }
 .pitch-gallery .field-info h2{margin:0;font-size:clamp(1.125rem,2.6vw,1.65rem);line-height:1.25}
 .pitch-controls{display:flex;align-items:center;gap:6px}
 .pitch-watch{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;margin-top:8px;border:1px solid #ffffff55;border-radius:99px;color:#fff;font-weight:700;text-underline-offset:.2em}
-.pitch-watch[hidden]{display:none}
+.pitch-watch[hidden],.pitch-gallery .field-stage [hidden]{display:none}
+.pitch-video{display:block;width:100%;height:100%;object-fit:contain;background:#020c09;touch-action:auto}
+.pitch-play{position:absolute;top:44%;left:75.5%;transform:translate(-50%,-50%);display:grid;place-items:center;width:54px;height:54px;padding:0;border:1px solid #fff9;border-radius:50%;background:#061814e8;color:#fff;font-size:1.2rem;cursor:pointer}
+.pitch-play:hover{background:var(--green);color:var(--ink)}
+@media(max-width:540px){.pitch-gallery .field-stage.is-playing{aspect-ratio:auto;height:min(65vh,520px)}}
 .pitch-controls .field-arrow,.pitch-controls .field-counter{position:static;transform:none}
 .pitch-controls .field-arrow{width:44px;height:44px;line-height:1}
 .pitch-controls .field-counter{min-width:58px;text-align:center;padding-inline:6px;white-space:nowrap}
@@ -88,6 +92,8 @@ catch (error) { document.documentElement.dataset.theme = 'light'; }
 <div class="field-gallery pitch-gallery" role="region" aria-roledescription="carrossel" aria-label="Slides do pitch" aria-describedby="pitchHelp">
 <div class="field-stage">
 <img id="pitchImage" src="assets/pitch/slide-1.jpg" alt="Assistência visual em áudio: A proposta do Ver + é descrever em áudio gestos, expressões e mudanças no ambiente." width="1600" height="901" decoding="async">
+<button class="pitch-play" id="pitchPlay" type="button" aria-label="Reproduzir demonstração do Guia" hidden><span aria-hidden="true">▶</span></button>
+<video class="pitch-video" id="pitchVideo" controls playsinline preload="none" tabindex="0" aria-label="Demonstração do Guia com a ESP32-CAM" src="assets/pitch/demonstracao-guia.mp4" hidden></video>
 </div>
 <div class="field-info">
 <div>

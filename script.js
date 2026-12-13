@@ -149,6 +149,8 @@
     var date = element('Date');
     var status = element('Status');
     var watchLink = element('Watch');
+    var playButton = element('Play');
+    var video = element('Video');
     var index = 0;
     var startTouch;
     function padded(number) { return String(number).padStart(2, '0'); }
@@ -161,7 +163,16 @@
       image.alt = record.title + ': ' + record.description + dateLabel;
       current.textContent = padded(index + 1);
       title.textContent = record.title;
-      if (watchLink) watchLink.hidden = !record.hasVideo;
+      if (watchLink) {
+        watchLink.hidden = !record.hasVideo;
+        if (!record.hasVideo && !video.hidden) {
+          video.pause();
+          video.hidden = true;
+          image.hidden = false;
+          stage.classList.remove('is-playing');
+        }
+        playButton.hidden = !record.hasVideo || !video.hidden;
+      }
       if (type) type.textContent = record.type;
       if (description) description.textContent = record.description;
       if (date) {
@@ -201,16 +212,31 @@
       button.addEventListener('click', function () { show(position, true); });
       thumbnails.appendChild(button);
     });
+    if (playButton) {
+      playButton.addEventListener('click', function () {
+        image.hidden = true;
+        playButton.hidden = true;
+        video.hidden = false;
+        stage.classList.add('is-playing');
+        video.focus({ preventScroll: true });
+        video.play().catch(function () {
+          if (!video.hidden) status.textContent = 'Use os controles do vídeo para reproduzir a demonstração.';
+        });
+      });
+      video.addEventListener('error', function () {
+        if (!video.hidden) status.textContent = 'O vídeo não carregou. Use o link para assistir no Canva.';
+      });
+    }
     element('Total').textContent = padded(records.length);
     element('Prev').addEventListener('click', function () { show(index - 1, true); });
     element('Next').addEventListener('click', function () { show(index + 1, true); });
     gallery.addEventListener('keydown', function (event) {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (event.target === video || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
       event.preventDefault();
       show(index + (event.key === 'ArrowRight' ? 1 : -1), true, true);
     });
     stage.addEventListener('touchstart', function (event) {
-      startTouch = event.changedTouches[0];
+      startTouch = event.target === video ? null : event.changedTouches[0];
     }, { passive: true });
     stage.addEventListener('touchend', function (event) {
       if (!startTouch) return;
