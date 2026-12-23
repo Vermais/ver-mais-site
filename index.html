@@ -3,370 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#061814">
-<meta name="description" content="O Ver + é um projeto cearense de tecnologia assistiva. Seu app Android descreve informações visuais do ambiente em áudio para apoiar a participação de pessoas cegas e com baixa visão.">
-<title>Ver + | Acesso ao contexto visual</title>
+<meta name="theme-color" content="#08234e">
+<meta name="description" content="Com o Ver + para Android, pessoas cegas e com baixa visão podem ouvir textos, identificar cores e fazer perguntas sobre uma foto. Conheça o app e veja a demonstração.">
+<title>Ver + | Assistência visual em áudio</title>
 <link rel="icon" type="image/svg+xml" href="assets/ver-mais-isologo.svg?v=20260920-5">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&family=Manrope:wght@600..800&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/dm-sans.ttf" as="font" type="font/ttf" crossorigin>
 <script>
-try { document.documentElement.dataset.theme = localStorage.getItem('vermais-theme') || 'light'; }
-catch (error) { document.documentElement.dataset.theme = 'light'; }
+document.documentElement.classList.add('js')
+try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElement.dataset.theme='dark' } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=20261212-pitch">
-<script src="script.js?v=20261212-slides" defer>
-</script>
-<style id="app-description-styles">
-
-.app-description{margin-top:48px;max-width:980px}
-.app-description .app-intro{max-width:760px;margin-bottom:30px}
-.app-description h2{font:800 clamp(2rem,4vw,3rem)/1.15 var(--display);letter-spacing:-.045em;margin:12px 0 20px}
-.app-description .app-lead{font-size:1.15rem;color:var(--deep)}
-.app-description .app-badges{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
-.app-description .app-badges span{padding:6px 12px;border:1px solid #43836555;border-radius:99px;font-size:.8rem;font-weight:700;background:var(--mint)}
-.app-description details{border:1px solid #43836540;border-radius:18px;margin:12px 0;background:#fffdfa;overflow:hidden}
-.app-description summary{cursor:pointer;min-height:64px;padding:20px 24px;font-family:var(--display);font-weight:800;line-height:1.4}
-.app-description summary::marker{color:var(--deep)}
-.app-description summary:focus-visible{outline:3px solid #b28000;outline-offset:-5px;border-radius:16px}
-.app-description details[open] summary{border-bottom:1px solid #43836530;background:var(--mint)}
-.app-description .app-copy{padding:6px 24px 18px;overflow-wrap:anywhere}
-.app-description .app-copy ul{padding-left:22px;margin:16px 0}
-.app-description .app-copy li{padding-left:4px;margin:10px 0}
-.app-description .app-tagline{margin:28px 0 0;font-weight:800;color:var(--deep)}
-html[data-theme=dark] .app-description details{background:#18231f;border-color:#9acdaf40}
-html[data-theme=dark] .app-description details[open] summary{background:#243a31;border-color:#9acdaf30}
-html[data-theme=dark] .app-description .app-lead,html[data-theme=dark] .app-description .app-tagline{color:#b8dec9}
-html[data-theme=dark] .app-description .app-badges span{background:#243a31;border-color:#9acdaf40}
-@media(max-width:580px){.app-description{margin-top:36px}.app-description summary{padding:18px 16px}.app-description .app-copy{padding:4px 16px 14px}}
-@media(forced-colors:active){.app-description details,.app-description .app-badges span{border:1px solid CanvasText}.app-description summary:focus-visible{outline-color:Highlight}}
-
-.app-editions{min-width:0;margin:0;padding:0;border:0}
-.app-editions legend{margin-bottom:10px;font-weight:700}
-.app-editions>input{position:absolute;opacity:0;width:1px;height:1px}
-.app-editions>label{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;margin:0 6px 12px 0;border:1px solid currentColor;border-radius:999px;cursor:pointer;font-weight:700}
-.app-editions>input:checked+label{background:#0ed99f;color:#08234e;border-color:#0ed99f}
-.app-editions>input:focus-visible+label{outline:3px solid currentColor;outline-offset:3px}
-.app-editions>.edition-panel{display:none;margin-top:4px}
-#edition-original:checked~#app-original,#edition-tests:checked~#app-testes{display:grid}
-</style>
-
-<style id="milestones-styles">
-.milestones .milestones-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.milestones .milestone-date{margin:0 0 8px;font-weight:700}
-.milestones-grid h3{margin-bottom:8px}
-@media(max-width:650px){.milestones .milestones-grid{grid-template-columns:1fr}}
-</style>
+<link rel="stylesheet" href="style.css?v=20261223">
+<script src="script.js?v=20261223" defer></script>
 </head>
 <body>
-<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<nav id="nav" aria-label="Navegação principal">
-<div class="wrap navin">
-<a class="brand" href="#inicio" aria-label="Ver mais, página inicial">
-<img src="assets/ver-mais-isologo.svg?v=20260920-5" alt="" width="602" height="602" decoding="async">
-<b aria-hidden="true">Ver<span>+</span>
-</b>
-</a>
-<button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false" title="Alternar tema">
-<span class="sun" aria-hidden="true">☀</span>
-<span class="moon" aria-hidden="true">☾</span>
-</button>
-<button id="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
-<i aria-hidden="true">
-</i>
-<i aria-hidden="true">
-</i>
-<i aria-hidden="true">
-</i>
-</button>
-<ul id="menu">
-  <li><a href="tese-social.html">Tese social</a></li>
-  <li><a href="metodologia.html">Metodologia</a></li>
-  <li><a href="pitch.html">Pitch</a></li>
-  <li><a href="#funciona">Aplicativo</a></li>
-  <li><a href="#conquistas">Conquistas</a></li>
-  <li><a href="#equipe">Equipe</a></li>
-  <li><a href="#galeria">Caderno</a></li>
-  <li><a href="#download" class="pill">Baixar app</a></li>
-</ul>
-</div>
+<header class="bar">
+<nav class="wrap" aria-label="Principal">
+  <a class="brand" href="#inicio" aria-label="Ver mais, início"><img src="assets/ver-mais-isologo.svg" width="44" height="44" alt=""><span>Ver<span>+</span></span></a>
+  <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><svg class="icon menu" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="icon x" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  <div id="menu">
+    <a href="#inicio">Início</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#funciona">Como funciona</a>
+    <details id="project"><summary>O projeto <svg class="icon down" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div><a href="#impacto">Sobre o Ver +</a>
+      <a href="pitch.html">Pitch</a>
+      <a href="tese-social.html">Tese social</a>
+      <a href="metodologia.html">Metodologia</a>
+      <a href="#conquistas">Conquistas</a>
+      <a href="#equipe">Equipe</a>
+      <a href="#galeria">Caderno de campo</a></div>
+    </details>
+    <a href="#duvidas">Dúvidas</a>
+  </div>
+  <div class="tools">
+    <button id="theme" aria-label="Ativar modo escuro"><svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></svg><svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+    <a class="btn navy" href="#download"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Baixar app</a>
+  </div>
 </nav>
+</header>
 <main id="conteudo" tabindex="-1">
-<header id="inicio" class="hero">
-<div class="gridbg">
-</div>
-<div class="wrap hero-grid">
-<div class="reveal">
-<p class="eyebrow">
-<i>
-</i>Tecnologia assistiva feita no Ceará</p>
-<h1>Ouça o que um gesto pode dizer.</h1>
-<p class="lead">Uma mão levantada, alguém apontando para um objeto, um aviso no mural. O Ver + ajuda pessoas cegas e com baixa visão a acessar informações visuais do ambiente por meio de descrições faladas.</p>
-<div class="actions">
-<a class="btn primary" href="tese-social.html">Ler a tese social</a>
-<a class="btn ghost" href="#funciona">Conhecer o aplicativo</a>
-</div>
-</div>
-<div class="visual reveal">
-<div class="orbit">
-</div>
-<div class="logo">
-<img src="assets/ver-mais-imagotipo.svg?v=20260920-2" alt="Logo Ver+" width="1461" height="1461" decoding="async" fetchpriority="high">
-</div>
-</div>
-</div>
-</header>
-<section id="impacto" class="section impact">
-<div class="wrap">
-<header class="heading">
-<h2>O que fica de fora quando a informação é só visual?</h2>
-<p>Em uma conversa, alguém pode apontar para um objeto sem dizer qual é. Na escola, um aviso pode existir apenas no mural. O Ver + busca tornar esses detalhes consultáveis por voz, para que cada pessoa possa interpretar a situação e decidir como agir.</p>
-</header>
-<div class="social-examples">
-<article><h3>Na conversa</h3><p>Pergunte se alguém levantou a mão ou para onde uma pessoa está apontando. A descrição se baseia no que aparece na imagem.</p></article>
-<article><h3>Na escola</h3><p>Capture um aviso impresso para ouvir o texto reconhecido durante a atividade.</p></article>
-<article><h3>No cotidiano</h3><p>Pergunte onde estão as chaves na foto da mesa ou consulte a cor aproximada de um objeto.</p></article>
-</div>
-<p class="editorial-links"><a href="tese-social.html">Leia a tese social e suas referências</a> <a href="metodologia.html">Veja como o projeto é desenvolvido e avaliado</a></p>
-</div>
+<section class="hero" id="inicio" aria-labelledby="titulo">
+  <div class="wrap hero-layout">
+    <div class="intro">
+      <p class="eyebrow"><svg class="icon wave" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg> Tecnologia assistiva</p>
+      <h1 id="titulo">O que se vê,<br><span>agora se <span class="accent">ouve.<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M2 12Q77 -6 194 6C201 7 200 12 195 12Q98 6 6 16Q0 16 2 12Z"/></svg></span></span></h1>
+      <p class="lead">O Ver + transforma imagens em áudio para pessoas cegas ou com baixa visão. Ouça textos, identifique cores e explore o que está ao seu redor com a câmera do celular.</p>
+      <div class="actions">
+        <a href="#download" class="btn mint"><svg class="icon android" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18a10 10 0 0 1 20 0ZM7 9 4.5 5M17 9l2.5-4"/><g stroke="none" fill="var(--mint)"><circle cx="7.5" cy="14" r="1.2"/><circle cx="16.5" cy="14" r="1.2"/></g></svg> Baixar para Android</a>
+        <a class="btn outline" href="assets/pitch/demonstracao-guia.mp4" id="demo"><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM10 8.5l5.5 3.5-5.5 3.5Z"/></svg> Ver demonstração</a>
+      </div>
+    </div>
+    <figure class="art">
+      <img src="assets/ver-mais-guia.webp" alt="Ilustração de um jovem de óculos escuros e fone de ouvido usando o celular em uma rua com lojas e árvores." width="1250" height="1000" fetchpriority="high">
+      <button id="listen" hidden aria-controls="caption" aria-expanded="false">
+        <span><svg class="icon audio" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3ZM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><svg class="icon stop" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12v12H6Z"/></svg></span><b>Ouvir exemplo</b><span class="waveform" aria-hidden="true"><i style="height:5px"></i><i style="height:10px"></i><i style="height:18px"></i><i style="height:10px"></i><i style="height:22px"></i><i style="height:31px"></i><i style="height:16px"></i><i style="height:9px"></i><i style="height:14px"></i><i style="height:25px"></i><i style="height:19px"></i><i style="height:8px"></i><i style="height:13px"></i><i style="height:23px"></i><i style="height:36px"></i><i style="height:26px"></i><i style="height:13px"></i><i style="height:7px"></i><i style="height:19px"></i><i style="height:23px"></i><i style="height:13px"></i><i style="height:9px"></i><i style="height:5px"></i></span>
+      </button>
+      <figcaption id="caption" hidden>“À sua frente há uma loja com toldo amarelo e branco. Há árvores dos dois lados da rua.”<span role="status"></span></figcaption>
+    </figure>
+  </div>
 </section>
-<section id="funciona" class="section">
-<div class="wrap">
-<header class="heading">
-<p class="kicker">Aplicativo Android</p>
-<h2>Da captura à resposta por voz</h2>
-<p>Escolha o que saber sobre a cena. A descrição aparece na tela da câmera, onde você também pode ouvir novamente ou fazer uma pergunta.</p>
-</header>
-<div class="steps app-steps">
-<article><h3>Capture a cena</h3><p>Na tela inicial, escolha a câmera ESP32 por Bluetooth ou a câmera do celular. Faça uma captura ou ative a descrição automática na tela da câmera.</p></article>
-<article><h3>Escolha o que consultar</h3><p>Use o cartão <strong>À sua frente</strong> para ouvir uma descrição ou perguntar sobre a imagem. A IA analisa a captura online. Texto e cores são processados no aparelho.</p></article>
-<article><h3>Ouça e faça outra pergunta</h3><p>O Android lê o resultado em voz alta. Você pode repetir, interromper ou pedir um detalhe sobre a imagem capturada.</p></article>
+<dialog id="video" aria-labelledby="video-title">
+  <div><h2 id="video-title">O Guia na prática</h2><button aria-label="Fechar demonstração" autofocus><svg class="icon x" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+  <video controls playsinline preload="none" aria-label="Demonstração do Ver + com câmera vestível" src="assets/pitch/demonstracao-guia.mp4"></video>
+  <p id="videoFallback" role="status" hidden>O vídeo não carregou. <a href="https://canva.link/scymerhf7x1cju4">Abrir a apresentação no Canva</a>.</p>
+  <p>Uma pessoa aponta para um objeto. A câmera vestível captura a cena e o Guia responde em voz alta à pergunta “Para qual objeto a pessoa está apontando?”</p>
+  <a href="pitch.html">Conhecer o pitch completo <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+</dialog>
+<section id="recursos" class="block">
+  <div class="wrap">
+    <h2 class="center">Como o Ver + pode ajudar?</h2>
+    <div class="features">
+      <article><div><svg class="icon scene" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M6 12Q12 3 18 12 12 21 6 12ZM13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg></div><h3>Descrição de cenas</h3><p>Pergunte o que aparece na foto, onde estão as chaves ou para onde alguém aponta.</p><small>Com internet</small></article>
+      <article><div><svg class="icon text" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l5 5v12a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM14 3v6h6M8 9h2m-2 4h8m-8 4h6"/></svg></div><h3>Leitura de textos</h3><p>Fotografe um aviso, uma página ou um rótulo e ouça o texto em voz alta.</p><small>Funciona offline</small></article>
+      <article><div><svg class="icon palette" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 9-9c0 3-2 4-4 4h-2a1.5 1.5 0 0 0-1.4 2.3A1.8 1.8 0 0 1 12 21ZM7 12h.2M9 8h.2M14 7h.2M17 11h.2"/></svg></div><h3>Identificação de cores</h3><p>Aponte a câmera para uma peça de roupa e ouça a cor aproximada no centro da foto.</p><small>Funciona offline</small></article>
+      <article><div><svg class="icon mic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 1 1-6 0ZM5 11v1a7 7 0 1 0 14 0v-1M12 19v3M9 22h6"/></svg></div><h3>Guia por voz</h3><p>Diga “Ei, Guia” para abrir a câmera, pedir uma descrição ou ouvir a resposta de novo.</p><small>Depende do aparelho</small></article>
+    </div>
+    <p class="note">Para descrever cenas e responder a perguntas, o Guia usa uma chave pessoal de IA. <a href="#ia">Entenda como configurar</a>.</p>
+  </div>
+</section>
+<section class="block tint" id="funciona">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Como funciona</p>
+      <h2>Da foto à resposta em voz alta</h2>
+      <ol class="steps">
+        <li><h3>Escolha a câmera</h3><p>Abra o Ver + e selecione a câmera do celular. Se tiver o protótipo vestível, conecte a ESP32-CAM por Bluetooth.</p></li>
+        <li><h3>Enquadre o que quer explorar</h3><p>Aponte a câmera e faça uma captura. Para ler um texto, mantenha a página bem iluminada e inteira na foto.</p></li>
+        <li><h3>Ouça e pergunte</h3><p>No cartão <strong>À sua frente</strong>, ouça a descrição da cena. Você pode interromper, repetir ou perguntar sobre outro detalhe da mesma imagem.</p></li>
+      </ol>
+    </div>
+    <aside class="device" id="dispositivo">
+      <img src="assets/modelo-3d-r6.webp" alt="Modelo 3D do conceito R6, com uma câmera pequena e uma haste curva para apoiar na orelha." width="1500" height="1250" loading="lazy">
+      <div><h3>A câmera vestível é opcional</h3><p>O conceito R6 foi uma das etapas do projeto. O app também funciona só com o celular.</p>
+      <a href="metodologia.html#prototipagem">Ver evolução do protótipo <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    </aside>
+  </div>
+</section>
+<section id="download" class="block">
+  <div class="wrap downloads">
+    <div><p class="eyebrow"><svg class="icon android" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18a10 10 0 0 1 20 0ZM7 9 4.5 5M17 9l2.5-4"/><g stroke="none" fill="var(--mint)"><circle cx="7.5" cy="14" r="1.2"/><circle cx="16.5" cy="14" r="1.2"/></g></svg> Android 9 ou superior</p><h2>Baixe o Ver +</h2>
+      <p>Para começar, escolha a versão oficial. Os dois arquivos são instaladores para Android (APK).</p>
+      <a href="https://github.com/Vermais/ver-mais-site/releases">Histórico de versões <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <div>
+      <article id="app-original"><h3>Versão oficial</h3><p>1.2.31 · 80,6 MB</p><a class="btn mint" href="https://github.com/Vermais/ver-mais-site/releases/download/v1.2.31/VerMais-1.2.31-oficial.apk"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Baixar versão oficial</a></article>
+      <details id="app-testes"><summary>Versão de testes</summary><p>1.2.32 · 174,6 MB</p><p>Inclui o PP-OCR, um recurso experimental para reconhecer textos impressos.</p><a class="btn outline" href="https://github.com/Vermais/ver-mais-site/releases/download/v1.2.32/VerMais-1.2.32-teste.apk"><svg class="icon download" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg> Baixar versão de testes</a></details>
+    </div>
+  </div>
+</section>
+<section id="duvidas" class="block">
+  <div class="wrap split">
+    <div id="app-detalhes"><p class="eyebrow">Dúvidas frequentes</p><h2>Usando o Ver +</h2><p>Ainda tem dúvidas? <a href="mailto:vermaismocicult@gmail.com">Fale com a equipe</a>.</p></div>
+    <div class="faq">
+    <details><summary>Como instalo o aplicativo?</summary><p>No celular Android, baixe a versão oficial e abra o arquivo em Downloads. Confira se o nome é <strong>VerMais-1.2.31-oficial.apk</strong>. Siga as instruções do Android e, se necessário, autorize a instalação por essa fonte apenas durante a instalação. Ao abrir o app, permita o acesso à câmera.</p></details>
+    <details><summary>O que funciona sem internet?</summary><p>O celular reconhece textos impressos e estima a cor no centro da foto. Para ouvir os resultados sem conexão, instale uma voz em português para uso offline nas configurações de fala do Android.</p></details>
+    <details id="ia"><summary>Como configuro a IA? A foto é enviada?</summary><p>Abra <strong>Serviços de IA</strong> no app e configure sua chave pessoal do provedor. Para descrever uma cena ou responder a perguntas, o serviço online recebe a imagem e as preferências de descrição. Evite enviar informações sensíveis.</p><p>Nos ajustes, escolha o nível de detalhe. O indicador de consumo na tela da câmera mostra as chamadas, os tokens informados pelo serviço e sua meta diária.</p></details>
+    <details><summary>Como ativo o “Ei, Guia”?</summary><p>Abra <strong>Guia por voz</strong>, toque em <strong>Ativar “Ei, Guia”</strong> e permita o acesso ao microfone. Com o app aberto, diga “Ei, Guia”. Ao ouvir “Ouvindo”, diga “Ouvir de novo” ou “Descrição rápida”. Também é possível usar o botão <strong>Falar</strong>.</p><p>A ativação funciona offline em aparelhos compatíveis. O reconhecimento de comandos pode depender do serviço de voz do Android.</p></details>
+    <details><summary>Posso usar o TalkBack e ajustar a voz?</summary><p>O app tem rótulos para leitores de tela, fontes ampliadas e respostas em texto e áudio. Nos ajustes da câmera, você pode mudar a velocidade da fala. A equipe ainda está validando a compatibilidade com TalkBack em uso real.</p></details>
+    <details><summary>E se a descrição estiver errada?</summary><p>Confira a luz e o enquadramento e tente outra foto. A ESP32-CAM com firmware R11.2 pode fazer uma nova captura com flash se a cena estiver escura.</p><p>O protótipo pode errar ou omitir detalhes. Em travessias e decisões de segurança, use seus recursos e técnicas habituais de mobilidade.</p></details>
+    </div>
+  </div>
+</section>
+<section id="impacto" class="block tint">
+  <div class="wrap split">
+    <div><p class="eyebrow">O projeto</p><h2>Uma ideia que nasceu em Pereiro, no Ceará</h2></div>
+    <div><p>Um aviso no mural ou um gesto durante uma conversa pode passar despercebido quando a informação é só visual. Foi dessa questão que surgiu o Ver + na EEEP Professora Maria Célia Pinheiro Falcão.</p>
+    <p>Nas entrevistas da equipe, as três pessoas ouvidas destacaram a leitura de textos impressos e a descrição de cenas. Duas preferiram ouvir as respostas quando pedissem. O próximo passo é avaliar o protótipo em tarefas do cotidiano com pessoas cegas e com baixa visão.</p>
+    <div class="editorial-links"><a href="tese-social.html">Tese social <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a href="metodologia.html">Metodologia <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></div>
+  </div>
+</section>
+<section id="conquistas" class="block">
+  <div class="wrap">
+    <h2>Conquistas do Ver +</h2>
+    <div class="awards">
+      <article><svg class="icon award" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v6a4 4 0 0 1-8 0ZM8 5H3v2q0 4 5 4m8-6h5v2q0 4-5 4m-4 2v5m-5 3h10l-2-3H9Z"/></svg><div><time datetime="2026-12-04">4 de dezembro de 2026</time><h3>1º lugar na Batalha de Startups</h3><p>A equipe apresentou a pesquisa, uma demonstração com a câmera vestível e a proposta de um piloto.</p><a href="pitch.html">Ver pitch e demonstração <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></article>
+      <article><svg class="icon award" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v6a4 4 0 0 1-8 0ZM8 5H3v2q0 4 5 4m8-6h5v2q0 4-5 4m-4 2v5m-5 3h10l-2-3H9Z"/></svg><div><time datetime="2026-08-20">20 de agosto de 2026</time><h3>3º lugar na MOCICULT 2026</h3><p>Na mostra, a equipe apresentou o protótipo para tornar informações visuais do cotidiano acessíveis em áudio.</p></div></article>
+    </div>
+  </div>
+</section>
+<section id="equipe" class="block">
+  <div class="wrap"><h2>Quem faz o Ver +</h2>
+    <details open><summary>Equipe da MOCICULT 2026</summary>
+    <div class="people">
+<article>
+<img src="assets/gustavo.webp" alt="" width="560" height="750" loading="lazy" decoding="async">
+<div>
+<h3>Gustavo Araujo Feitosa</h3><small>Estudante</small>
 </div>
-<article class="app-description" id="app-detalhes" aria-labelledby="app-description-title">
-<h2 id="app-description-title">Recursos e configurações</h2>
-<details open>
-<summary>Guia por voz</summary>
-<div class="app-copy">
-<p>Abra <strong>Guia por voz</strong>, toque em <strong>Ativar “Ei, Guia”</strong> e permita o microfone. Com o app aberto, diga <strong>“Ei, Guia”</strong>. A chamada pode interromper a narração. Ao ouvir <strong>“Ouvindo”</strong>, diga, por exemplo, “Abra a câmera ESP”, “Ouvir de novo” ou “Descrição rápida”. Você também pode usar o botão <strong>Falar</strong>.</p>
-<p>A palavra de ativação funciona offline nos aparelhos compatíveis. O reconhecimento dos comandos pode depender do serviço de voz do Android.</p>
+</article>
+<article>
+<img src="assets/paulo.webp" alt="" width="572" height="763" loading="lazy" decoding="async">
+<div>
+<h3>Paulo Gabryel de Araújo Alves</h3><small>Estudante</small>
+</div>
+</article>
+<article>
+<img src="assets/pedro.webp" alt="" width="567" height="758" loading="lazy" decoding="async">
+<div>
+<h3>Pedro Víctor Nunes de Souza</h3><small>Estudante</small>
+</div>
+</article>
+<article>
+<img src="assets/raycia.webp" alt="" width="675" height="900" loading="lazy" decoding="async">
+<div>
+<h3>Raycia Jordana Souza Silva</h3><small>Estudante</small>
+</div>
+</article>
+<article>
+<img src="assets/massaro.webp" alt="" width="700" height="700" loading="lazy" decoding="async">
+<div>
+<h3>Massaro Victor Pinheiro Alves</h3><small>Orientador</small>
+</div>
+</article>
+<article>
+<img src="assets/fabricio.webp" alt="" width="675" height="900" loading="lazy" decoding="async">
+<div>
+<h3>Fabrício Cândido Duarte de Lavor</h3><small>Coorientador</small>
+</div>
+</article>
 </div>
 </details>
-<details>
-<summary>Descrição com IA, texto e cores</summary>
-<div class="app-copy">
-<p>Descrições e perguntas sobre imagens requerem internet e uma chave pessoal configurada em <strong>Serviços de IA</strong>. O serviço recebe a imagem para análise. Escolha o detalhamento da resposta e o esforço da análise separadamente. As preferências que você adicionar para orientar a descrição acompanham o pedido online.</p>
-<p>A leitura de texto impresso e a identificação da cor aproximada na região central da imagem funcionam no próprio aparelho. Para ouvir offline, use uma voz em português disponível localmente no Android.</p>
+<details><summary>Equipe de startup</summary><div class="people">
+<article>
+<img src="assets/gustavo.webp" alt="" width="560" height="750" loading="lazy" decoding="async">
+<div>
+<h3>Gustavo Araujo Feitosa</h3><small>Líder • Programador</small>
 </div>
-</details>
-<details>
-<summary>Consumo e preferências da IA</summary>
-<div class="app-copy">
-<p>Nos ajustes da IA, defina o que a descrição deve priorizar. Nas telas de câmera, use o indicador de consumo para consultar as chamadas, os tokens informados pelo serviço e a meta diária configurada no aparelho.</p>
-</div>
-</details>
-<details>
-<summary>Acessibilidade e limites do protótipo</summary>
-<div class="app-copy">
-<p>O app oferece rótulos para leitor de tela, suporte a fontes ampliadas, respostas em texto e áudio e controles de velocidade da fala nos ajustes da câmera. A compatibilidade com TalkBack ainda passa por validação prática.</p>
-<p>Iluminação, ângulo e enquadramento afetam o resultado. A IA pode errar ou omitir detalhes. Em travessias e outras decisões de segurança, use seus recursos e técnicas habituais de mobilidade.</p>
-</div>
-</details>
 </article>
+<article>
+<img src="assets/paulo.webp" alt="" width="572" height="763" loading="lazy" decoding="async">
+<div>
+<h3>Paulo Gabryel de Araújo Alves</h3><small>Vice-líder • Modelagem</small>
 </div>
+</article>
+<article>
+<img src="assets/pedro.webp" alt="" width="567" height="758" loading="lazy" decoding="async">
+<div>
+<h3>Pedro Víctor Nunes de Souza</h3><small>Pesquisador</small>
+</div>
+</article>
+<article>
+<img src="assets/francisco.webp" alt="" width="675" height="900" loading="lazy" decoding="async">
+<div>
+<h3>Francisco Gabriel Fernandes de Freitas</h3><small>Designer</small>
+</div>
+</article>
+<article>
+<img src="assets/ellen.webp" alt="" width="675" height="900" loading="lazy" decoding="async">
+<div>
+<h3>Ellen Cristina Maia de Freitas</h3><small>Designer</small>
+</div>
+</article>
+<article>
+<img src="assets/charles.webp" alt="" width="675" height="900" loading="lazy" decoding="async">
+<div>
+<h3>Charles Gabriel Freire da Silva</h3><small>Designer</small>
+</div>
+</article>
+<article>
+<img src="assets/antonio.webp" alt="" width="675" height="900" loading="lazy" decoding="async">
+<div>
+<h3>Antônio Lourenço Aquino Moreira</h3><small>Estudante</small>
+</div>
+</article>
+</div></details>
+  </div>
 </section>
-<section id="dispositivo" class="section dark">
-<div class="wrap two">
-<div>
-<h2>Câmera ESP32 por Bluetooth</h2>
-<p class="muted">No protótipo, o celular solicita uma foto à ESP32-CAM. A placa envia a imagem por Bluetooth e o app faz a leitura local ou encaminha a captura para análise online, conforme a ação escolhida.</p>
-<p class="muted">Com o firmware R11.2, o app pode pedir outra foto com flash quando a primeira indica baixa luminosidade. Se a imagem continuar escura, confira se a lente está coberta ou se a câmera está apontada para a cena.</p>
-<p><a href="metodologia.html#prototipagem">Conheça a evolução do protótipo</a></p>
-</div>
-<figure class="device">
-<img src="assets/modelo-3d-r6.webp" alt="Renderização do conceito retroauricular R6" width="1500" height="1250" loading="lazy" decoding="async">
-<figcaption>Conceito vestível R6, modelado no Blender durante o desenvolvimento.</figcaption>
-</figure>
-</div>
-</section>
-<section id="download" class="section">
-<div class="wrap">
-<header class="heading">
-<h2>Baixe o Ver + para Android</h2>
-<p>Escolha a edição que deseja instalar. Ambas requerem Android 9 ou superior.</p>
-</header>
-<fieldset class="app-editions">
-<legend>Versões do aplicativo</legend>
-<input type="radio" id="edition-original" name="app-edition" checked>
-<label for="edition-original">App original</label>
-<input type="radio" id="edition-tests" name="app-edition">
-<label for="edition-tests">App de testes</label>
-<div id="app-original" class="download edition-panel">
-<div>
-<h3>Ver + original</h3>
-<p>Edição 1.2 para Android.</p>
-</div>
-<div>
-<a class="downloadbtn" href="https://github.com/Vermais/ver-mais-site/releases/download/v1.2.31/VerMais-1.2.31-oficial.apk">↓ <span><small>Baixar app original para Android</small><b>Ver + 1.2.31</b></span></a>
-</div>
-</div>
-<div id="app-testes" class="download edition-panel">
-<div>
-<h3>Ver + de testes</h3>
-<p>Versão experimental com os recursos em avaliação.</p>
-<p class="meta">v1.2.32 · Versão de teste · PP-OCR</p>
-<p><a href="https://github.com/Vermais/ver-mais-site/releases">Histórico de versões</a></p>
-</div>
-<div>
-<a class="downloadbtn" href="https://github.com/Vermais/ver-mais-site/releases/download/v1.2.32/VerMais-1.2.32-teste.apk">↓ <span>
-<small>Baixar versão de teste para Android</small>
-<b>Ver + 1.2.32</b>
-</span></a>
-</div>
-</div>
-</fieldset>
-</div>
-</section>
-<section id="conquistas" class="section milestones" aria-labelledby="milestones-heading">
-<div class="wrap">
-<header class="heading">
-<h2 id="milestones-heading">Conquistas do Ver +</h2>
-<p>Da primeira premiação à vitória na Batalha de Startups, levamos à banca nossa proposta de ampliar a autonomia de pessoas cegas e com baixa visão.</p>
-</header>
-<div class="social-examples milestones-grid">
-<article>
-<p class="milestone-date"><time datetime="2026-12-04">4 de dezembro de 2026</time></p>
-<h3>1º lugar na Batalha de Startups</h3>
-<p>Apresentamos a pesquisa da equipe, uma demonstração do Guia com a câmera vestível e a proposta de um piloto com pessoas cegas e com baixa visão.</p>
-</article>
-<article>
-<p class="milestone-date"><time datetime="2026-08-20">20 de agosto de 2026</time></p>
-<h3>3º lugar na MOCICULT 2026</h3>
-<p>Apresentamos o Ver + na mostra e conquistamos o terceiro lugar com a proposta de tornar informações visuais do cotidiano acessíveis em áudio.</p>
-</article>
-</div>
-
-</div>
-</section>
-<section id="equipe" class="section team">
-<div class="wrap">
-<header class="heading reveal">
-<p class="kicker">Projeto escolar em Pereiro, Ceará</p>
-<h2>Equipe da MOCICULT 2026</h2>
-<p>Estudantes e educadores da EEEP Professora Maria Célia Pinheiro Falcão unidos por tecnologia e impacto social.</p>
-</header>
-<div class="people">
-<article>
-<img src="assets/gustavo.webp" alt="Gustavo Araujo Feitosa" width="560" height="750" loading="lazy" decoding="async">
-<div>
-<small>Estudante</small>
-<h3>Gustavo Araujo Feitosa</h3>
-</div>
-</article>
-<article>
-<img src="assets/paulo.webp" alt="Paulo Gabryel de Araújo Alves" width="572" height="763" loading="lazy" decoding="async">
-<div>
-<small>Estudante</small>
-<h3>Paulo Gabryel de Araújo Alves</h3>
-</div>
-</article>
-<article>
-<img src="assets/pedro.webp" alt="Pedro Víctor Nunes de Souza" width="567" height="758" loading="lazy" decoding="async">
-<div>
-<small>Estudante</small>
-<h3>Pedro Víctor Nunes de Souza</h3>
-</div>
-</article>
-<article>
-<img src="assets/raycia.webp" alt="Raycia Jordana Souza Silva" width="675" height="900" loading="lazy" decoding="async">
-<div>
-<small>Estudante</small>
-<h3>Raycia Jordana Souza Silva</h3>
-</div>
-</article>
-<article>
-<img src="assets/massaro.webp" alt="Massaro Victor Pinheiro Alves" width="700" height="700" loading="lazy" decoding="async">
-<div>
-<small>Orientador</small>
-<h3>Massaro Victor Pinheiro Alves</h3>
-</div>
-</article>
-<article>
-<img src="assets/fabricio.webp" alt="Fabrício Cândido Duarte de Lavor" width="675" height="900" loading="lazy" decoding="async">
-<div>
-<small>Co-orientador</small>
-<h3>Fabrício Cândido Duarte de Lavor</h3>
-</div>
-</article>
-</div>
-<div class="startup">
-<header class="heading">
-<p class="kicker">Empreendedorismo</p>
-<h2>Equipe Startup</h2>
-<p>Formação ampliada do Ver+ nas disciplinas de Gestão de Startup I, II e III.</p>
-</header>
-<div class="startup-grid">
-<article>
-<img src="assets/gustavo.webp" alt="Gustavo Araujo Feitosa" width="560" height="750" loading="lazy" decoding="async">
-<div>
-<small>Líder • Programador</small>
-<h3>Gustavo Araujo Feitosa</h3>
-</div>
-</article>
-<article>
-<img src="assets/paulo.webp" alt="Paulo Gabryel de Araújo Alves" width="572" height="763" loading="lazy" decoding="async">
-<div>
-<small>Vice-líder • Modelagem</small>
-<h3>Paulo Gabryel de Araújo Alves</h3>
-</div>
-</article>
-<article>
-<img src="assets/pedro.webp" alt="Pedro Víctor Nunes de Souza" width="567" height="758" loading="lazy" decoding="async">
-<div>
-<small>Pesquisador</small>
-<h3>Pedro Víctor Nunes de Souza</h3>
-</div>
-</article>
-<article>
-<img src="assets/francisco.webp" alt="Francisco Gabriel Fernandes de Freitas" width="675" height="900" loading="lazy" decoding="async">
-<div>
-<small>Designer</small>
-<h3>Francisco Gabriel Fernandes de Freitas</h3>
-</div>
-</article>
-<article>
-<img src="assets/ellen.webp" alt="Ellen Cristina Maia de Freitas" width="675" height="900" loading="lazy" decoding="async">
-<div>
-<small>Designer</small>
-<h3>Ellen Cristina Maia de Freitas</h3>
-</div>
-</article>
-<article>
-<img src="assets/charles.webp" alt="Charles Gabriel Freire da Silva" width="675" height="900" loading="lazy" decoding="async">
-<div>
-<small>Designer</small>
-<h3>Charles Gabriel Freire da Silva</h3>
-</div>
-</article>
-<article>
-<img src="assets/antonio.webp" alt="Antônio Lourenço Aquino Moreira" width="675" height="900" loading="lazy" decoding="async">
-<div>
-<small>Estudante</small>
-<h3>Antônio Lourenço Aquino Moreira</h3>
-</div>
-</article>
-</div>
-</div>
-</div>
-</section>
-<section class="section gallery" id="galeria" aria-labelledby="galleryHeading">
-<div class="wrap">
-<header class="heading reveal">
-<p class="kicker">Caderno de campo</p>
-<h2 id="galleryHeading">Registros do desenvolvimento</h2>
-<p>Navegue pelos registros reais do desenvolvimento do Ver+, das reuniões aos testes e à documentação.</p>
-</header>
-<div class="field-gallery reveal" role="region" aria-roledescription="carrossel" aria-label="Registros do caderno de campo" aria-describedby="fieldHelp">
+<section id="galeria" class="block tint">
+  <div class="wrap split">
+    <div><p class="eyebrow">Caderno de campo</p><h2>Registros do desenvolvimento</h2><p>Veja como a equipe testou as primeiras versões do aplicativo na escola.</p></div>
+    <div class="field-gallery" role="region" aria-roledescription="carrossel" aria-label="Registros do caderno de campo" aria-describedby="fieldHelp">
 <div class="field-stage">
 <img id="fieldImage" src="assets/g1.webp" alt="Registro 16 do desenvolvimento do projeto Ver+, em 12 de agosto de 2026" width="750" height="1200" loading="lazy" decoding="async">
 <button class="field-arrow previous" id="fieldPrev" type="button" aria-label="Mostrar registro anterior"><span aria-hidden="true">‹</span></button>
@@ -377,13 +244,12 @@ html[data-theme=dark] .app-description .app-badges span{background:#243a31;borde
 </div>
 <div class="field-info">
 <div>
-<p class="field-type" id="fieldType">
-</p>
-<h3 id="fieldTitle">Registro 01</h3>
+
+<h3 id="fieldTitle">Teste do assistente</h3>
 <p id="fieldDescription">
 </p>
 </div>
-<time id="fieldDate" datetime="2026-08-06">
+<time id="fieldDate" datetime="2026-08-12">
 </time>
 </div>
 <div class="field-thumbs" id="fieldThumbs" role="group" aria-label="Escolher registro">
@@ -393,55 +259,18 @@ html[data-theme=dark] .app-description .app-badges span{background:#243a31;borde
 </div>
 </div>
 </section>
-<section class="contact">
-<div class="wrap contact-card">
-<div>
-<p class="kicker">Acompanhe o Ver+</p>
-<h2>Novidades e contato</h2>
-<p class="contact-lead">Acompanhe os testes e as atualizações do protótipo.</p>
-</div>
-<div class="social-call">
-<span>Nosso canal principal</span>
-<a class="instagram-btn" href="https://instagram.com/startupvermais" target="_blank" rel="noopener">
-<b>Instagram</b>
-<strong>@startupvermais ↗</strong>
-</a>
-<a class="mail-link" href="mailto:vermaismocicult@gmail.com">vermaismocicult@gmail.com</a>
-</div>
-</div>
-</section>
+
 </main>
-<footer>
-<div class="wrap">
-<a class="brand" href="#inicio" aria-label="Ver mais, voltar ao início">
-<img src="assets/ver-mais-isologo.svg?v=20260920-5" alt="" width="602" height="602" loading="lazy" decoding="async">
-<b aria-hidden="true">Ver<span>+</span>
-</b>
-</a>
-<p>Tecnologia assistiva para acesso à informação.<br>
-<strong>Feito por Gustavo Feitosa</strong>
-</p>
-<p>© <span id="year">2026</span> Ver+ • Pereiro, CE</p>
-</div>
-</footer>
-<style id="analytics-privacy-styles">
-.privacy-info{padding:0 24px 28px;max-width:900px;margin:auto;font-size:.9rem}
-.privacy-info summary{cursor:pointer;font-weight:700;padding:12px 0}
-.privacy-info a{color:inherit;text-decoration:underline}
-.privacy-info p{margin:12px 0}
-.analytics-choice{position:fixed;inset:auto 16px 16px;z-index:1000;max-width:740px;margin:auto;padding:20px;border:1px solid #438365;border-radius:16px;background:#fffdfa;color:#123b32;box-shadow:0 8px 32px #0004;font:400 1rem/1.5 'DM Sans',sans-serif;max-height:80vh;overflow:auto}
-.analytics-choice[hidden]{display:none}
-.analytics-choice h2{font-size:1.1rem;margin:0 0 8px}
-.analytics-choice p{margin:0 0 14px}
-.analytics-choice a{color:inherit;text-decoration:underline}
-.analytics-actions{display:flex;gap:12px;flex-wrap:wrap}
-.analytics-actions button,.analytics-settings{font:inherit;padding:10px 16px;min-height:44px;border:1px solid currentColor;border-radius:8px;cursor:pointer;background:transparent;color:inherit}
-.analytics-actions button{flex:1}
-.analytics-actions button:focus-visible,.analytics-settings:focus-visible,.privacy-info summary:focus-visible{outline:3px solid #b28000;outline-offset:3px}
-html[data-theme=dark] .analytics-choice{background:#18231f;color:#dff7ec;border-color:#9acdaf}
-@media(forced-colors:active){.analytics-choice{border:2px solid CanvasText}}
-</style>
-<div class="privacy-info">
+<footer id="contato">
+  <div class="wrap">
+    <div class="foot-head"><a class="brand" href="#inicio" aria-label="Ver mais, início"><img src="assets/ver-mais-isologo.svg" width="44" height="44" alt=""><span>Ver<span>+</span></span></a><a href="#inicio">Voltar ao início <svg class="icon up" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a></div>
+    <div class="foot-grid">
+      <div><h2>Ver +</h2><p>Tecnologia assistiva desenvolvida em Pereiro, Ceará.</p><p>Site por Gustavo Feitosa</p></div>
+      <div><h2>Projeto</h2><a href="pitch.html">Pitch</a><a href="tese-social.html">Tese social</a><a href="metodologia.html">Metodologia</a></div>
+      <div><h2>Contato</h2><a href="https://www.instagram.com/startupvermais/">@startupvermais</a><a href="mailto:vermaismocicult@gmail.com">vermaismocicult@gmail.com</a></div>
+    </div>
+    <div class="legal"><p>© <span id="year">2026</span> Ver +</p><a href="#privacidade">Privacidade e estatísticas</a></div>
+    <div class="privacy-info">
 <details id="privacidade">
 <summary>Privacidade e estatísticas de acesso</summary>
 <p>O site Ver+ usa o Google Analytics para medir visitas e visualizações somente quando você permite. O Google recebe dados da página visitada, do navegador, do dispositivo e da origem da visita, podendo estimar a região do acesso. Cookies de estatísticas ajudam a distinguir visitas neste navegador. Não enviamos nomes, e-mails nem parâmetros dos endereços das páginas ao Analytics.</p>
@@ -458,97 +287,8 @@ html[data-theme=dark] .analytics-choice{background:#18231f;color:#dff7ec;border-
 <button id="analyticsReject" type="button">Recusar estatísticas</button>
 </div>
 </section>
-<script id="vermais-analytics">
-(function () {
-  'use strict';
-  var measurementId = 'G-85LB240T6G';
-  var storageKey = 'vermais-analytics-consent';
-  var choiceLifetime = 180 * 24 * 60 * 60 * 1000;
-  var banner = document.getElementById('analyticsChoice');
-  var settings = document.getElementById('analyticsSettings');
-  var started = false;
-  var production = location.hostname === 'vermais.github.io' &&
-    /^\/ver-mais-site(?:\/|$)/.test(location.pathname);
-  if (!production) return;
 
-  function readChoice() {
-    try {
-      var saved = JSON.parse(localStorage.getItem(storageKey));
-      if (saved && saved.expires > Date.now() &&
-          (saved.value === 'granted' || saved.value === 'denied')) return saved.value;
-    } catch (error) { /* Storage may be unavailable; ask again on the next visit. */ }
-    return null;
-  }
-  function saveChoice(value) {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify({ value: value, expires: Date.now() + choiceLifetime }));
-    } catch (error) { /* The choice still applies to this page. */ }
-  }
-  function clearAnalyticsCookies() {
-    document.cookie.split(';').forEach(function (cookie) {
-      var name = cookie.trim().split('=')[0];
-      if (name !== '_ga' && name.indexOf('_ga_') !== 0) return;
-      var expired = name + '=; Max-Age=0; path=/; SameSite=Lax';
-      document.cookie = expired;
-      document.cookie = expired + '; domain=' + location.hostname;
-      document.cookie = expired + '; domain=.' + location.hostname;
-    });
-  }
-  function cleanUrl(value) {
-    try { var url = new URL(value); return url.origin + url.pathname; }
-    catch (error) { return ''; }
-  }
-  function startAnalytics() {
-    if (started) return;
-    started = true;
-    window['ga-disable-' + measurementId] = false;
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('consent', 'default', {
-      analytics_storage: 'granted', ad_storage: 'denied',
-      ad_user_data: 'denied', ad_personalization: 'denied'
-    });
-    window.gtag('js', new Date());
-    window.gtag('config', measurementId, {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      page_location: location.origin + location.pathname,
-      page_referrer: cleanUrl(document.referrer),
-      cookie_expires: 15552000,
-      cookie_update: false
-    });
-    var tag = document.createElement('script');
-    tag.async = true;
-    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
-    document.head.appendChild(tag);
-  }
-  function setChoice(value) {
-    saveChoice(value);
-    banner.hidden = true;
-    if (value === 'granted') startAnalytics();
-    else {
-      window['ga-disable-' + measurementId] = true;
-      clearAnalyticsCookies();
-      if (started) location.reload();
-    }
-  }
-  settings.hidden = false;
-  settings.addEventListener('click', function () {
-    banner.hidden = false;
-    document.getElementById('analyticsAccept').focus();
-  });
-  document.getElementById('analyticsAccept').addEventListener('click', function () { setChoice('granted'); });
-  document.getElementById('analyticsReject').addEventListener('click', function () { setChoice('denied'); });
-  document.getElementById('analyticsPrivacyLink').addEventListener('click', function () {
-    document.getElementById('privacidade').open = true;
-    banner.hidden = true;
-    settings.focus();
-  });
-  var choice = readChoice();
-  if (choice === 'granted') startAnalytics();
-  else if (choice === 'denied') clearAnalyticsCookies();
-  else banner.hidden = false;
-}());
-</script>
+  </div>
+</footer>
 </body>
 </html>

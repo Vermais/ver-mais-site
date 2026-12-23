@@ -1,129 +1,153 @@
-(function () {
-  var root = document.documentElement;
-  var nav = document.getElementById('nav');
-  var toggle = document.getElementById('toggle');
-  var menu = document.getElementById('menu');
-  var themeToggle = document.getElementById('themeToggle');
-  var scrollProgress = document.getElementById('scrollProgress');
-  var reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lightweightMode = matchMedia('(max-width: 900px), (pointer: coarse)').matches ||
-    (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
-    (navigator.deviceMemory && navigator.deviceMemory <= 4);
-  if (lightweightMode) root.classList.add('performance-mode');
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const byId = id => document.getElementById(id);
+  const theme = byId('theme');
+  const menu = byId('menu');
+  const toggle = byId('toggle');
+  const project = byId('project');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  byId('year').textContent = new Date().getFullYear();
 
-  function updateThemeLabel() {
-    var dark = root.dataset.theme === 'dark';
-    var label = dark ? 'Ativar modo claro' : 'Ativar modo escuro';
-    themeToggle.setAttribute('aria-label', label);
-    themeToggle.setAttribute('title', label);
-    themeToggle.setAttribute('aria-pressed', String(dark));
+  function labelTheme(){
+    theme.title = root.dataset.theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro';
+    theme.setAttribute('aria-label', theme.title);
   }
-  themeToggle.addEventListener('click', function () {
-    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    var reducedMotion = reduceMotion || lightweightMode;
-    if (!reducedMotion) {
-      themeToggle.classList.remove('is-switching');
-      void themeToggle.offsetWidth;
-      themeToggle.classList.add('is-switching');
-      setTimeout(function () { themeToggle.classList.remove('is-switching'); }, 620);
-    }
-    function applyTheme() {
-      root.dataset.theme = next;
-      try { localStorage.setItem('vermais-theme', next); }
-      catch (error) { /* The theme still applies to this page. */ }
-      updateThemeLabel();
-    }
-    if (!reducedMotion && document.startViewTransition) {
-      document.startViewTransition(applyTheme);
-    } else {
-      applyTheme();
-    }
+  labelTheme();
+  theme.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('vermais-theme', root.dataset.theme); } catch {}
+    labelTheme();
   });
-  updateThemeLabel();
 
-  function closeMenu(returnFocus) {
-    menu.classList.remove('open');
-    nav.classList.remove('menu-open');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Abrir menu');
-    if (returnFocus) toggle.focus();
+  // Avoid a tall sticky header when the visitor enlarges the text.
+  const bar = document.querySelector('.bar');
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      const tall = bar.offsetHeight > 110;
+      bar.classList.toggle('tall', tall);
+      root.style.scrollPaddingTop = tall ? '12px' : '';
+    }).observe(bar);
   }
-  toggle.addEventListener('click', function () {
-    var open = !menu.classList.contains('open');
+  function setMenu(open) {
     menu.classList.toggle('open', open);
-    nav.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    if (!open) project.open = false;
+  }
+  toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (project.open) {
+      project.open = false;
+      project.querySelector('summary').focus();
+    } else if (menu.classList.contains('open')) {
+      setMenu(false);
+      toggle.focus();
+    } else if (listen && !caption.hidden) closeSpeech();
   });
-  menu.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', function () { closeMenu(false); });
-  });
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && menu.classList.contains('open')) closeMenu(true);
-  });
-  addEventListener('resize', function () {
-    if (innerWidth > 900 && menu.classList.contains('open')) closeMenu(false);
-  });
-  var scrollFrame = 0;
-  function updateScrollChrome() {
-    scrollFrame = 0;
-    nav.classList.toggle('scrolled', scrollY > 12);
-    if (!lightweightMode) {
-      var scrollable = document.documentElement.scrollHeight - innerHeight;
-      var progress = scrollable > 0 ? Math.min(1, Math.max(0, scrollY / scrollable)) : 0;
-      scrollProgress.style.transform = 'scaleX(' + progress + ')';
+  for (const action of ['click', 'focusin']) {
+    document.addEventListener(action, event => {
+      if (toggle.contains(event.target)) return;
+      if (!project.contains(event.target)) project.open = false;
+      if (!menu.contains(event.target) || (action === 'click' && event.target.closest('a'))) setMenu(false);
+    });
+  }
+  matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
+
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  const links = [...menu.querySelectorAll('a[href^="#"]')];
+  function markSection() {
+    const current = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .35).pop() || sections[0];
+    for (const link of links) {
+      if (link.hash === '#' + current.id) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
     }
   }
-  addEventListener('scroll', function () {
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateScrollChrome);
-  }, { passive: true });
-  addEventListener('resize', updateScrollChrome, { passive: true });
-  updateScrollChrome();
-
-  if (!lightweightMode) {
-    document.querySelectorAll('.steps article,.stats p,.features li,.people article,.photos img,.startup-grid article').forEach(function (element, index) {
-      element.classList.add('reveal', 'motion-item');
-      element.style.setProperty('--delay', ((index % 6) * 65) + 'ms');
-    });
+  if (links.length) {
+    let pending = false;
+    window.addEventListener('scroll', () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { markSection(); pending = false; });
+    }, {passive:true});
+    markSection();
   }
-  var observer = !reduceMotion && 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
-    });
-  }, { threshold: 0.1 }) : null;
-  document.querySelectorAll('.reveal').forEach(function (element) {
-    if (observer) observer.observe(element); else element.classList.add('visible');
-  });
-
-  var sectionLinks = Array.from(menu.querySelectorAll('a[href^="#"]'));
-  function setActiveSection(id) {
-    sectionLinks.forEach(function (link) {
-      var active = link.getAttribute('href') === '#' + id;
-      link.classList.toggle('active', active);
-      if (active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
+  function openDetails(hash) {
+    const target = byId(hash.slice(1));
+    if (target?.matches('details')) target.open = true;
   }
-  if ('IntersectionObserver' in window) {
-    var sectionObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) setActiveSection(entry.target.id);
-      });
-    }, { rootMargin: '-30% 0px -58% 0px', threshold: 0 });
-    sectionLinks.forEach(function (link) {
-      var section = document.querySelector(link.getAttribute('href'));
-      if (section) sectionObserver.observe(section);
+  openDetails(location.hash);
+  window.addEventListener('hashchange', () => openDetails(location.hash));
+  document.querySelectorAll('a[href^="#"]').forEach(link =>
+    link.addEventListener('click', () => openDetails(link.hash)));
+
+  // Use the browser's voice for the illustration. Keep the text available even without TTS.
+  const listen = byId('listen');
+  const caption = byId('caption');
+  const speech = window.speechSynthesis;
+  let utterance;
+  function speechLabel(label, playing) {
+    listen.querySelector('b').textContent = label;
+    listen.classList.toggle('playing', playing);
+    listen.setAttribute('aria-expanded', String(!caption.hidden));
+  }
+  function closeSpeech() {
+    if (utterance) {
+      utterance = null;
+      speech.cancel();
+    }
+    caption.hidden = true;
+    speechLabel(speech ? 'Ouvir exemplo' : 'Ler exemplo', false);
+  }
+  if (listen) {
+    listen.hidden = false;
+    closeSpeech();
+    listen.addEventListener('click', () => {
+      if (!caption.hidden) return closeSpeech();
+      caption.hidden = false;
+      const status = caption.querySelector('span');
+      status.textContent = '';
+      speechLabel('Fechar exemplo', false);
+      if (!speech) return;
+      const message = new SpeechSynthesisUtterance(caption.firstChild.textContent);
+      message.lang = 'pt-BR';
+      message.onend = message.onerror = event => {
+        if (utterance !== message) return;
+        utterance = null;
+        if (event.error) status.textContent = ' Voz indisponível neste navegador.';
+        speechLabel('Fechar exemplo', false);
+      };
+      utterance = message;
+      speechLabel('Parar áudio', true);
+      speech.speak(message);
     });
+    window.addEventListener('pagehide', closeSpeech);
+    const modal = byId('video');
+    const video = modal.querySelector('video');
+    if (modal.showModal) byId('demo').addEventListener('click', event => {
+      event.preventDefault();
+      closeSpeech();
+      modal.showModal();
+      video.play().catch(() => {});
+    });
+    modal.querySelector('button').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', event => {
+      const rect = modal.getBoundingClientRect();
+      if (event.target === modal && (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom)) modal.close();
+    });
+    video.addEventListener('error', () => {
+      byId('videoFallback').hidden = false;
+    });
+    modal.addEventListener('close', () => { video.pause(); video.currentTime = 0; });
   }
 
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  var downloadButton = document.getElementById('downloadBtn');
   var records = [
-    { src: 'assets/g1.webp', date: '12 de agosto de 2026', dateISO: '2026-08-12', title: 'Registro 16', type: 'Desenvolvimento do projeto', description: 'Desenvolvimento do projeto Ver+, com revisão do aplicativo, testes e melhorias.' },
-    { src: 'assets/g2.webp', date: '12 de agosto de 2026', dateISO: '2026-08-12', title: 'Registro 8', type: 'Desenvolvimento do projeto', description: 'Desenvolvimento do projeto Ver+, organização dos materiais e evolução das funcionalidades.' },
-    { src: 'assets/g3.webp', date: '12 de agosto de 2026', dateISO: '2026-08-12', title: 'Registro 6', type: 'Desenvolvimento do projeto', description: 'Desenvolvimento do projeto Ver+, com programação, ajustes e validação da experiência.' },
-    { src: 'assets/g4.webp', date: '6 de agosto de 2026', dateISO: '2026-08-06', title: 'Registro 2', type: 'Etapas finais', description: 'Alinhamento das etapas finais, revisão do modelo e organização da documentação do projeto.' }
+    { src: 'assets/g1.webp', date: '12 de agosto de 2026', dateISO: '2026-08-12', title: 'Teste do assistente', description: 'A tela mostra dois estudantes uniformizados e a descrição que o app gerou para a cena.' },
+    { src: 'assets/g2.webp', date: '12 de agosto de 2026', dateISO: '2026-08-12', title: 'Captura no laboratório', description: 'Um estudante aponta a câmera para uma colega sentada entre os computadores.' },
+    { src: 'assets/g3.webp', date: '12 de agosto de 2026', dateISO: '2026-08-12', title: 'A resposta na tela', description: 'A tela do tablet mostra a estudante no laboratório e o texto da resposta abaixo da foto.' },
+    { src: 'assets/g4.webp', date: '6 de agosto de 2026', dateISO: '2026-08-06', title: 'Reunião da equipe', description: 'Estudantes se reúnem em torno de uma mesa no laboratório da escola para revisar o projeto.' }
   ];
   var pitchSlides = [["Assistência visual em áudio","A proposta do Ver + é descrever em áudio gestos, expressões e mudanças no ambiente."],["O que ouvimos","Pesquisa com três pessoas. Todas destacaram leitura de textos impressos, descrição de cenas e leitura sem internet. Duas preferiram áudio sob demanda."],["Como funciona","A pessoa pergunta, a ESP32-CAM captura, o Guia analisa a imagem com IA online e o aplicativo responde em áudio."],["O Guia na prática","A demonstração usa uma captura real da ESP32-CAM para perguntar ao Guia qual objeto uma pessoa está apontando."],["Mercado e alternativas","Comparação entre OrCam, Envision e Ver +. O pitch propõe um kit Ver + de R$ 399."],["Um negócio acessível e sustentável","Cenário ilustrativo de R$ 200 de custo e R$ 399 de preço proposto por kit, antes dos demais custos."],["Próximos passos","Comparar celular e broche em um piloto, avaliar compreensão, tempo e ajuda necessária, e ampliar os recursos offline."],["Nosso propósito","Ampliar a autonomia, a inclusão e a participação social das pessoas com deficiência visual."]].map(function (slide, index) {
     var number = index + 1;
@@ -193,7 +217,7 @@
         });
         if (focusThumbnail) active.focus({ preventScroll: true });
         status.textContent = itemLabel + ' ' + (index + 1) + ' de ' + records.length + '. ' + record.title + '.' + dateLabel +
-          (record.date ? ' ' + record.description : '');
+          ' ' + record.description;
       }
     }
 
@@ -253,64 +277,96 @@
   if (document.getElementById('fieldImage')) setupGallery('field', records, 'Registro');
   if (document.getElementById('pitchImage')) setupGallery('pitch', pitchSlides, 'Slide');
 
-  if (!downloadButton) return;
-  var downloadLabel = document.getElementById('downloadLabel');
-  var version = document.getElementById('version');
-  var meta = document.getElementById('meta');
-  // Keep the verified current APK available if the optional API lookup fails.
-  var fallbackDownloadUrl = downloadButton.href;
-  var fallbackVersion = version.textContent;
-  var fallbackMeta = meta.textContent;
-  var fallbackLabel = downloadLabel.textContent;
-  var currentReleaseTag = downloadButton.dataset.releaseTag;
-  function olderRelease(tag, minimum) {
-    var candidate = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(tag || '');
-    var current = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(minimum || '');
-    if (!candidate || !current) return true;
-    for (var i = 1; i <= 3; i++) {
-      if (+candidate[i] !== +current[i]) return +candidate[i] < +current[i];
-    }
-    return false;
-  }
-  downloadButton.addEventListener('click', function (event) {
-    if (downloadButton.getAttribute('aria-disabled') === 'true') event.preventDefault();
-  });
-  var releaseRequested = false;
-  function loadLatestRelease() {
-    if (releaseRequested) return;
-    releaseRequested = true;
-    fetch('https://api.github.com/repos/Vermais/ver-mais-site/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-      .then(function (response) { if (!response.ok) throw Error('A primeira versão será publicada em breve'); return response.json(); })
-      .then(function (release) {
-        // GitHub latest excludes prereleases. Preserve a newer test APK.
-        if (olderRelease(release.tag_name, currentReleaseTag)) return;
-        var apk = release.assets.find(function (asset) { return /\.apk$/i.test(asset.name); });
-        if (!apk) throw Error('A versão mais recente ainda não possui APK');
-        downloadButton.href = apk.browser_download_url;
-        downloadButton.classList.remove('loading');
-        downloadButton.removeAttribute('aria-disabled');
-        downloadLabel.textContent = release.prerelease ? 'Baixar versão de teste para Android' : 'Baixar para Android';
-        version.textContent = release.name || release.tag_name;
-        meta.textContent = '● ' + release.tag_name + ' • ' + (apk.size / 1000000).toFixed(1).replace('.', ',') + ' MB';
-      }).catch(function (error) {
-        downloadButton.href = fallbackDownloadUrl;
-        downloadButton.classList.remove('loading');
-        downloadButton.removeAttribute('aria-disabled');
-        downloadLabel.textContent = fallbackLabel;
-        version.textContent = fallbackVersion;
-        meta.textContent = fallbackMeta;
-      });
-  }
-  if ('IntersectionObserver' in window) {
-    var downloadObserver = new IntersectionObserver(function (entries) {
-      if (entries.some(function (entry) { return entry.isIntersecting; })) {
-        loadLatestRelease();
-        downloadObserver.disconnect();
-      }
-    }, { rootMargin: '600px 0px' });
-    downloadObserver.observe(document.getElementById('download'));
-  } else {
-    addEventListener('load', loadLatestRelease, { once: true });
-  }
 
 })();
+
+(function () {
+  'use strict';
+  var measurementId = 'G-85LB240T6G';
+  var storageKey = 'vermais-analytics-consent';
+  var choiceLifetime = 180 * 24 * 60 * 60 * 1000;
+  var banner = document.getElementById('analyticsChoice');
+  var settings = document.getElementById('analyticsSettings');
+  var started = false;
+  var production = location.hostname === 'vermais.github.io' &&
+    /^\/ver-mais-site(?:\/|$)/.test(location.pathname);
+  if (!production) return;
+
+  function readChoice() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(storageKey));
+      if (saved && saved.expires > Date.now() &&
+          (saved.value === 'granted' || saved.value === 'denied')) return saved.value;
+    } catch (error) { /* Storage may be unavailable; ask again on the next visit. */ }
+    return null;
+  }
+  function saveChoice(value) {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({ value: value, expires: Date.now() + choiceLifetime }));
+    } catch (error) { /* The choice still applies to this page. */ }
+  }
+  function clearAnalyticsCookies() {
+    document.cookie.split(';').forEach(function (cookie) {
+      var name = cookie.trim().split('=')[0];
+      if (name !== '_ga' && name.indexOf('_ga_') !== 0) return;
+      var expired = name + '=; Max-Age=0; path=/; SameSite=Lax';
+      document.cookie = expired;
+      document.cookie = expired + '; domain=' + location.hostname;
+      document.cookie = expired + '; domain=.' + location.hostname;
+    });
+  }
+  function cleanUrl(value) {
+    try { var url = new URL(value); return url.origin + url.pathname; }
+    catch (error) { return ''; }
+  }
+  function startAnalytics() {
+    if (started) return;
+    started = true;
+    window['ga-disable-' + measurementId] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    window.gtag('js', new Date());
+    window.gtag('config', measurementId, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+      page_location: location.origin + location.pathname,
+      page_referrer: cleanUrl(document.referrer),
+      cookie_expires: 15552000,
+      cookie_update: false
+    });
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+    document.head.appendChild(tag);
+  }
+  function setChoice(value) {
+    saveChoice(value);
+    banner.hidden = true;
+    if (value === 'granted') startAnalytics();
+    else {
+      window['ga-disable-' + measurementId] = true;
+      clearAnalyticsCookies();
+      if (started) location.reload();
+    }
+  }
+  settings.hidden = false;
+  settings.addEventListener('click', function () {
+    banner.hidden = false;
+    document.getElementById('analyticsAccept').focus();
+  });
+  document.getElementById('analyticsAccept').addEventListener('click', function () { setChoice('granted'); });
+  document.getElementById('analyticsReject').addEventListener('click', function () { setChoice('denied'); });
+  document.getElementById('analyticsPrivacyLink').addEventListener('click', function () {
+    document.getElementById('privacidade').open = true;
+    banner.hidden = true;
+    settings.focus();
+  });
+  var choice = readChoice();
+  if (choice === 'granted') startAnalytics();
+  else if (choice === 'denied') clearAnalyticsCookies();
+  else banner.hidden = false;
+}());
