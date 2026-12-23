@@ -12,7 +12,7 @@
 document.documentElement.classList.add('js')
 try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElement.dataset.theme='dark' } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=20261223">
+<link rel="stylesheet" href="style.css?v=20261223-2">
 <script src="script.js?v=20261223" defer></script>
 </head>
 <body>
@@ -88,9 +88,9 @@ try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElemen
       <p class="eyebrow">Como funciona</p>
       <h2>Da foto à resposta em voz alta</h2>
       <ol class="steps">
-        <li><h3>Escolha a câmera</h3><p>Abra o Ver + e selecione a câmera do celular. Se tiver o protótipo vestível, conecte a ESP32-CAM por Bluetooth.</p></li>
-        <li><h3>Enquadre o que quer explorar</h3><p>Aponte a câmera e faça uma captura. Para ler um texto, mantenha a página bem iluminada e inteira na foto.</p></li>
-        <li><h3>Ouça e pergunte</h3><p>No cartão <strong>À sua frente</strong>, ouça a descrição da cena. Você pode interromper, repetir ou perguntar sobre outro detalhe da mesma imagem.</p></li>
+        <li><span class="step-number" aria-hidden="true">1</span><h3><span class="sr-only">Passo 1. </span>Escolha a câmera</h3><p>Abra o Ver + e selecione a câmera do celular. Se tiver o protótipo vestível, conecte a ESP32-CAM por Bluetooth.</p></li>
+        <li><span class="step-number" aria-hidden="true">2</span><h3><span class="sr-only">Passo 2. </span>Enquadre o que quer explorar</h3><p>Aponte a câmera e faça uma captura. Para ler um texto, mantenha a página bem iluminada e inteira na foto.</p></li>
+        <li><span class="step-number" aria-hidden="true">3</span><h3><span class="sr-only">Passo 3. </span>Ouça e pergunte</h3><p>No cartão <strong>À sua frente</strong>, ouça a descrição da cena. Você pode interromper, repetir ou perguntar sobre outro detalhe da mesma imagem.</p></li>
       </ol>
     </div>
     <aside class="device" id="dispositivo">

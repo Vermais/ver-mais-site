@@ -140,10 +140,10 @@ dialog p {font-size:1rem;margin-bottom:14px}
 .note {margin-top:26px;text-align:center}
 .split,.downloads {grid-template-columns:1fr 1.1fr;gap:9%}
 #funciona .split {grid-template-columns:1.2fr 1fr;align-items:center}
-.steps {padding:0;list-style:none;counter-reset:step;margin-top:34px}
-.steps li {position:relative;padding-left:60px;counter-increment:step}
+.steps {padding:0;list-style:none;margin-top:34px}
+.steps li {position:relative;padding-left:60px}
 .steps li+li {margin-top:28px}
-.steps li::before {content:counter(step);position:absolute;left:0;top:0;display:grid;place-items:center;color:var(--navy);background:var(--mint);font-weight:800;width:42px;height:42px;border-radius:50%}
+.step-number {position:absolute;left:0;top:0;display:grid;place-items:center;color:var(--navy);background:var(--mint);font-weight:800;width:42px;height:42px;border-radius:50%}
 .steps p {margin-top:6px}
 .device {background:var(--paper);overflow:hidden;border-radius:24px;border:1px solid var(--line)}
 .device img {width:100%;height:clamp(240px,23vw,325px);object-fit:cover}
@@ -156,8 +156,8 @@ dialog p {font-size:1rem;margin-bottom:14px}
 .downloads details {margin-top:24px;border-top:1px solid var(--line)}
 #duvidas,#equipe {padding-top:0}
 details:not(#project)>summary {display:flex;justify-content:space-between;align-items:center;gap:18px;font-size:1.12rem;line-height:1.4;font-weight:700;min-height:68px;padding-block:18px;letter-spacing:-.02em}
-details:not(#project)>summary::after {content:"+";font-size:1.6rem;line-height:1;color:var(--accent)}
-details[open]:not(#project)>summary::after {content:"−"}
+details:not(#project)>summary::after {content:"+";content:"+" / "";font-size:1.6rem;line-height:1;color:var(--accent)}
+details[open]:not(#project)>summary::after {content:"−";content:"−" / ""}
 .faq details,#equipe details {border-bottom:1px solid var(--line)}
 .faq details:first-child,#equipe details:first-of-type {border-top:1px solid var(--line)}
 .faq details[open],#equipe details[open] {padding-bottom:24px}
@@ -294,7 +294,7 @@ footer h2 {font-size:1.18rem;letter-spacing:-.02em;margin-bottom:14px}
   .actions .btn {font-size:.91rem;flex:1;padding:12px 7px}
   .actions .icon {flex:none}
   .steps li {padding-left:50px}
-  .steps li::before {width:36px;height:36px}
+  .step-number {width:36px;height:36px}
   .awards article {padding:22px}
   .foot-grid {gap:26px}
   .pitch-slides {margin-block:24px 40px}
