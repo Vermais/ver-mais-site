@@ -53,7 +53,15 @@
       if (!menu.contains(event.target) || (action === 'click' && event.target.closest('a'))) setMenu(false);
     });
   }
-  matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
+  // The menu collapses when enlarged type leaves too little room for the links.
+  if ('ResizeObserver' in window) {
+    let collapsed = !!toggle.offsetWidth;
+    new ResizeObserver(() => {
+      const next = !!toggle.offsetWidth;
+      if (collapsed !== next) setMenu(false);
+      collapsed = next;
+    }).observe(toggle);
+  }
 
   const sections = [...document.querySelectorAll('main > section[id]')];
   const links = [...menu.querySelectorAll('a[href^="#"]')];

@@ -12,8 +12,8 @@
 document.documentElement.classList.add('js')
 try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElement.dataset.theme='dark' } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=20261223-2">
-<script src="script.js?v=20261223" defer></script>
+<link rel="stylesheet" href="style.css?v=20261223-3">
+<script src="script.js?v=20261223-3" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -48,7 +48,7 @@ try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElemen
     <div class="intro">
       <p class="eyebrow"><svg class="icon wave" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></svg> Tecnologia assistiva</p>
       <h1 id="titulo">O que se vê,<br><span>agora se <span class="accent">ouve.<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M2 12Q77 -6 194 6C201 7 200 12 195 12Q98 6 6 16Q0 16 2 12Z"/></svg></span></span></h1>
-      <p class="lead">O Ver + transforma imagens em áudio para pessoas cegas ou com baixa visão. Ouça textos, identifique cores e explore o que está ao seu redor com a câmera do celular.</p>
+      <p class="lead">Com a câmera do celular, o Ver&nbsp;+ lê textos em voz alta, identifica cores e descreve cenas para pessoas cegas ou com baixa visão.</p>
       <div class="actions">
         <a href="#download" class="btn mint"><svg class="icon android" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18a10 10 0 0 1 20 0ZM7 9 4.5 5M17 9l2.5-4"/><g stroke="none" fill="var(--mint)"><circle cx="7.5" cy="14" r="1.2"/><circle cx="16.5" cy="14" r="1.2"/></g></svg> Baixar para Android</a>
         <a class="btn outline" href="assets/pitch/demonstracao-guia.mp4" id="demo"><svg class="icon play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0ZM10 8.5l5.5 3.5-5.5 3.5Z"/></svg> Ver demonstração</a>
@@ -103,7 +103,7 @@ try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElemen
 <section id="download" class="block">
   <div class="wrap downloads">
     <div><p class="eyebrow"><svg class="icon android" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18a10 10 0 0 1 20 0ZM7 9 4.5 5M17 9l2.5-4"/><g stroke="none" fill="var(--mint)"><circle cx="7.5" cy="14" r="1.2"/><circle cx="16.5" cy="14" r="1.2"/></g></svg> Android 9 ou superior</p><h2>Baixe o Ver +</h2>
-      <p>Para começar, escolha a versão oficial. Os dois arquivos são instaladores para Android (APK).</p>
+      <p>Baixe o arquivo APK no celular e abra-o para instalar. Para o uso diário, escolha a versão oficial.</p>
       <a href="https://github.com/Vermais/ver-mais-site/releases">Histórico de versões <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
     </div>
     <div>
@@ -114,7 +114,7 @@ try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElemen
 </section>
 <section id="duvidas" class="block">
   <div class="wrap split">
-    <div id="app-detalhes"><p class="eyebrow">Dúvidas frequentes</p><h2>Usando o Ver +</h2><p>Ainda tem dúvidas? <a href="mailto:vermaismocicult@gmail.com">Fale com a equipe</a>.</p></div>
+    <div id="app-detalhes"><p class="eyebrow">Dúvidas frequentes</p><h2>Como usar o Ver +</h2><p>Ainda tem dúvidas? <a href="mailto:vermaismocicult@gmail.com">Fale com a equipe</a>.</p></div>
     <div class="faq">
     <details><summary>Como instalo o aplicativo?</summary><p>No celular Android, baixe a versão oficial e abra o arquivo em Downloads. Confira se o nome é <strong>VerMais-1.2.31-oficial.apk</strong>. Siga as instruções do Android e, se necessário, autorize a instalação por essa fonte apenas durante a instalação. Ao abrir o app, permita o acesso à câmera.</p></details>
     <details><summary>O que funciona sem internet?</summary><p>O celular reconhece textos impressos e estima a cor no centro da foto. Para ouvir os resultados sem conexão, instale uma voz em português para uso offline nas configurações de fala do Android.</p></details>
@@ -137,7 +137,7 @@ try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElemen
   <div class="wrap">
     <h2>Conquistas do Ver +</h2>
     <div class="awards">
-      <article><svg class="icon award" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v6a4 4 0 0 1-8 0ZM8 5H3v2q0 4 5 4m8-6h5v2q0 4-5 4m-4 2v5m-5 3h10l-2-3H9Z"/></svg><div><time datetime="2026-12-04">4 de dezembro de 2026</time><h3>1º lugar na Batalha de Startups</h3><p>A equipe apresentou a pesquisa, uma demonstração com a câmera vestível e a proposta de um piloto.</p><a href="pitch.html">Ver pitch e demonstração <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></article>
+      <article><svg class="icon award" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v6a4 4 0 0 1-8 0ZM8 5H3v2q0 4 5 4m8-6h5v2q0 4-5 4m-4 2v5m-5 3h10l-2-3H9Z"/></svg><div><time datetime="2026-12-04">4 de dezembro de 2026</time><h3>1º lugar na Batalha de Startups</h3><p>A equipe apresentou a pesquisa, uma demonstração com a câmera vestível e a proposta de um piloto.</p><a href="pitch.html">Ver o pitch <svg class="icon arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div></article>
       <article><svg class="icon award" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8v6a4 4 0 0 1-8 0ZM8 5H3v2q0 4 5 4m8-6h5v2q0 4-5 4m-4 2v5m-5 3h10l-2-3H9Z"/></svg><div><time datetime="2026-08-20">20 de agosto de 2026</time><h3>3º lugar na MOCICULT 2026</h3><p>Na mostra, a equipe apresentou o protótipo para tornar informações visuais do cotidiano acessíveis em áudio.</p></div></article>
     </div>
   </div>
@@ -184,7 +184,7 @@ try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElemen
 </article>
 </div>
 </details>
-<details><summary>Equipe de startup</summary><div class="people">
+<details><summary>Equipe da startup</summary><div class="people">
 <article>
 <img src="assets/gustavo.webp" alt="" width="560" height="750" loading="lazy" decoding="async">
 <div>
@@ -231,11 +231,10 @@ try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElemen
   </div>
 </section>
 <section id="galeria" class="block tint">
-  <div class="wrap split">
-    <div><p class="eyebrow">Caderno de campo</p><h2>Registros do desenvolvimento</h2><p>Veja como a equipe testou as primeiras versões do aplicativo na escola.</p></div>
-    <div class="field-gallery" role="region" aria-roledescription="carrossel" aria-label="Registros do caderno de campo" aria-describedby="fieldHelp">
+  <div class="wrap field-gallery" role="region" aria-roledescription="carrossel" aria-label="Registros do caderno de campo" aria-describedby="fieldHelp">
+<div class="field-heading"><p class="eyebrow">Caderno de campo</p><h2>Testes e bastidores</h2></div>
 <div class="field-stage">
-<img id="fieldImage" src="assets/g1.webp" alt="Registro 16 do desenvolvimento do projeto Ver+, em 12 de agosto de 2026" width="750" height="1200" loading="lazy" decoding="async">
+<img id="fieldImage" src="assets/g1.webp" alt="Teste do assistente com dois estudantes na tela do aplicativo." width="750" height="1200" loading="lazy" decoding="async">
 <button class="field-arrow previous" id="fieldPrev" type="button" aria-label="Mostrar registro anterior"><span aria-hidden="true">‹</span></button>
 <button class="field-arrow next" id="fieldNext" type="button" aria-label="Mostrar próximo registro"><span aria-hidden="true">›</span></button>
 <div class="field-counter" aria-hidden="true">
@@ -256,7 +255,6 @@ try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElemen
 </div>
 <p class="sr-only" id="fieldHelp">Use os botões anterior e próximo, as miniaturas ou as setas do teclado para mudar de registro.</p>
 <p class="sr-only" id="fieldStatus" aria-live="polite" aria-atomic="true"></p>
-</div>
 </div>
 </section>
 

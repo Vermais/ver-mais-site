@@ -12,8 +12,8 @@
 document.documentElement.classList.add('js')
 try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElement.dataset.theme='dark' } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=20261223-2">
-<script src="script.js?v=20261223" defer></script>
+<link rel="stylesheet" href="style.css?v=20261223-3">
+<script src="script.js?v=20261223-3" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -48,11 +48,6 @@ try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElemen
 <a href="./">← Início</a>
 <h1>Pitch do Ver +</h1>
 <p>Conheça a proposta de assistência visual em áudio que apresentamos na Batalha de Startups de 2026.</p>
-<p class="editorial-links">
-<a href="https://canva.link/scymerhf7x1cju4">Ver os slides no Canva</a>
-<a href="assets/ver-mais-pitch.pdf">Abrir PDF do pitch</a>
-<a href="assets/ver-mais-pitch.pdf" download>Baixar PDF do pitch</a>
-</p>
 </div>
 </header>
 <section class="wrap pitch-slides" aria-label="Apresentação">
@@ -63,21 +58,26 @@ try { if(localStorage.getItem('vermais-theme')==='dark') document.documentElemen
 <video class="pitch-video" id="pitchVideo" controls playsinline preload="none" tabindex="0" aria-label="Demonstração do Guia com a ESP32-CAM" src="assets/pitch/demonstracao-guia.mp4" hidden></video>
 </div>
 <div class="field-info">
-<div>
-<h2 id="pitchTitle">Assistência visual em áudio</h2>
-<p id="pitchDescription"></p>
-<a class="pitch-watch" id="pitchWatch" href="https://canva.link/scymerhf7x1cju4" hidden>Assistir à demonstração no Canva</a>
-</div>
 <div class="pitch-controls">
 <button class="field-arrow previous" id="pitchPrev" type="button" aria-label="Slide anterior"><span aria-hidden="true">‹</span></button>
 <span class="field-counter" aria-hidden="true"><span id="pitchCurrent">01</span> / <span id="pitchTotal">08</span></span>
 <button class="field-arrow next" id="pitchNext" type="button" aria-label="Próximo slide"><span aria-hidden="true">›</span></button>
+</div>
+<div>
+<h2 id="pitchTitle">Assistência visual em áudio</h2>
+<p id="pitchDescription"></p>
+<a class="pitch-watch" id="pitchWatch" href="https://canva.link/scymerhf7x1cju4" hidden>Assistir à demonstração no Canva</a>
 </div>
 </div>
 <div class="field-thumbs" id="pitchThumbs" role="group" aria-label="Escolher slide"></div>
 <p class="sr-only" id="pitchHelp">Use os botões, as miniaturas, as setas do teclado ou deslize sobre o slide para navegar.</p>
 <p class="sr-only" id="pitchStatus" aria-live="polite" aria-atomic="true"></p>
 </div>
+<p class="editorial-links">
+<a href="https://canva.link/scymerhf7x1cju4">Ver no Canva</a>
+<a href="assets/ver-mais-pitch.pdf">Abrir PDF</a>
+<a href="assets/ver-mais-pitch.pdf" download>Baixar PDF</a>
+</p>
 </section>
 </main>
 <footer id="contato">
